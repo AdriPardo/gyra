@@ -155,7 +155,17 @@ def ensure_sign_in_with_apple(api_key)
     in_house: api_key[:in_house]
   )
   bundle = Spaceship::ConnectAPI::BundleId.find(BUNDLE_ID)
-  UI.user_error!("App Store Connect has no bundle id #{BUNDLE_ID}.") unless bundle
+  unless bundle
+    # First build of a new game: register its App ID. The App Store Connect
+    # app record itself still has to be created once by hand (Apple's API
+    # cannot create apps).
+    UI.message("Registering the App ID #{BUNDLE_ID}.")
+    bundle = Spaceship::ConnectAPI::BundleId.create(
+      name: "Gyra",
+      identifier: BUNDLE_ID,
+      platform: Spaceship::ConnectAPI::BundleIdPlatform::IOS
+    )
+  end
 
   apple = Spaceship::ConnectAPI::BundleIdCapability::Type::APPLE_ID_AUTH
   if bundle.get_capabilities.any? { |capability| capability.capability_type == apple }

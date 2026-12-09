@@ -10,11 +10,11 @@ abstract final class SplashBeats {
   /// The three native-splash dots breathe, then two more colors pop in.
   static const double dotsEnd = 0.2;
 
-  /// The dots fly out and weave their ribbons into a knot.
+  /// The dots fly out and open into the five segments of the ring.
   static const double weaveStart = 0.16;
   static const double weaveEnd = 0.56;
 
-  /// Flash, shockwave and confetti when the knot closes.
+  /// Flash, shockwave and confetti when the ring closes.
   static const double impact = 0.5;
 
   /// The letters drop in one by one.
@@ -192,21 +192,23 @@ class SplashPainter extends CustomPainter {
     }
   }
 
-  /// Point on ribbon [i] at [s] (0..1 along the ribbon).
+  /// The ring's spin: a slow turn once it has closed, in radians.
+  double _spin(double settle) => settle * math.pi * 0.4 + loop * 2 * math.pi / 5;
+
+  /// Point of dot [i] at [s] (0..1 of its flight): from its row position to
+  /// the middle of its ring segment.
   Offset _ribbonPoint(int i, double s, Offset c, double u, double settle) {
-    final double base = -math.pi / 2 + i * 2 * math.pi / 5;
-    final double theta = base + s * 2 * math.pi * 0.92;
-    final double wave =
-        math.sin(5 * theta + i * 1.3 + loop * 2 * math.pi) *
-        (0.045 + 0.02 * settle);
-    final double r = u * (0.32 + wave);
-    final Offset ring = c + Offset(math.cos(theta), math.sin(theta)) * r;
-    // The first stretch leaves from the dot's row position so the ribbon
-    // grows out of the dot.
+    final double theta = -math.pi / 2 + i * 2 * math.pi / 5 + _spin(settle);
+    final Offset ring =
+        c + Offset(math.cos(theta), math.sin(theta)) * (u * _ringRadius);
     final Offset start = _rowPosition(i, c, u);
-    final double out = _easeOut(math.min(1, s * 5));
-    return Offset.lerp(start, ring, out)!;
+    final double out = _easeOut(math.min(1, s * 1.6));
+    // A little hop on the way out, so the dots read as thrown.
+    final Offset hop = Offset(0, -u * 0.08 * math.sin(out * math.pi));
+    return Offset.lerp(start, ring, out)! + hop;
   }
+
+  static const double _ringRadius = 0.3;
 
   static Offset _rowPosition(int i, Offset c, double u) {
     // Native order: red, blue, yellow in the middle; green and purple at
@@ -215,61 +217,56 @@ class SplashPainter extends CustomPainter {
     return c + Offset(slots[i] * SplashArt.nativeDotGap * u, 0);
   }
 
+  /// Each dot lands on the ring and opens into its colored segment; the
+  /// ring then keeps turning slowly, like the one in the game.
   void _paintRibbons(Canvas canvas, Offset c, double u, double weave) {
     if (weave <= 0) {
       return;
     }
     final double settle = _seg(t, SplashBeats.weaveEnd, 1);
-    const int samples = 90;
+    final double width = u * 0.085;
+    final Rect circle = Rect.fromCircle(center: c, radius: u * _ringRadius);
+    const double seg = 2 * math.pi / 5;
+    const double gap = 0.06;
     for (var i = 0; i < 5; i++) {
-      // Each ribbon starts a beat after the previous one.
       final double local = _seg(weave, i * 0.06, 0.76 + i * 0.06);
-      if (local <= 0) {
+      // The segment opens once the dot has arrived.
+      final double open = _easeOut(_seg(local, 0.55, 1));
+      if (open <= 0) {
         continue;
       }
-      // A comet of fixed length: once the ribbon has left the center its
-      // tail leaves too, so the middle stays clear for the word.
-      final double tail = math.max(0, local - 0.8);
-      final Path path = Path();
-      final int n = math.max(2, (samples * (local - tail)).round());
-      for (var k = 0; k <= n; k++) {
-        final double s = tail + (local - tail) * k / n;
-        final Offset p = _ribbonPoint(i, s, c, u, settle);
-        if (k == 0) {
-          path.moveTo(p.dx, p.dy);
-        } else {
-          path.lineTo(p.dx, p.dy);
-        }
-      }
+      final double mid = -math.pi / 2 + i * seg + _spin(settle);
+      final double sweep = (seg - gap * 2) * open;
       final Color color = SplashArt.ribbons[i];
-      final double width = u * 0.034;
-      canvas.drawPath(
-        path,
+      canvas.drawArc(
+        circle,
+        mid - sweep / 2,
+        sweep,
+        false,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round
-          ..strokeWidth = width * 2.2
+          ..strokeWidth = width * 1.6
           ..color = color.withValues(alpha: 0.28)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, width * 0.9),
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, width * 0.6),
       );
-      canvas.drawPath(
-        path,
+      canvas.drawArc(
+        circle,
+        mid - sweep / 2,
+        sweep,
+        false,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round
           ..strokeWidth = width
           ..color = color,
       );
-      // Glossy highlight along the top of the ribbon.
-      canvas.drawPath(
-        path,
+      canvas.drawArc(
+        Rect.fromCircle(center: c, radius: u * _ringRadius + width * 0.28),
+        mid - sweep / 2,
+        sweep,
+        false,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round
-          ..strokeWidth = width * 0.28
+          ..strokeWidth = width * 0.16
           ..color = const Color(0x66FFFFFF),
       );
     }
@@ -293,6 +290,11 @@ class SplashPainter extends CustomPainter {
       }
       final double local = _seg(weave, i * 0.06, 0.76 + i * 0.06);
       final double settle = _seg(t, SplashBeats.weaveEnd, 1);
+      // The dot melts into its segment as the segment opens.
+      radius *= 1 - _easeOut(_seg(local, 0.55, 1));
+      if (radius <= 0.5) {
+        continue;
+      }
       final Offset p = local <= 0
           ? _rowPosition(i, c, u)
           : _ribbonPoint(i, local, c, u, settle);

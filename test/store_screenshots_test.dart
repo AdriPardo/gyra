@@ -21,7 +21,6 @@ import 'package:gyra/shell/gyra_app.dart';
 import 'package:gyra/shell/gyra_colors.dart';
 import 'package:gyra/shell/gyra_theme.dart';
 
-import 'support/ring.dart';
 
 /// Store frames. Off unless STORE_SCREENSHOTS=1, so `flutter test` stays fast.
 ///
@@ -75,7 +74,7 @@ void main() {
       final List<_Shot> shots = <_Shot>[
         _Shot(
           '01_menu',
-          s.es ? 'Otra ronda' : 'One more round',
+          s.es ? 'Gira el aro' : 'Spin the ring',
           s.es ? 'Título, racha y logros.' : 'A title, a streak, and goals.',
           (WidgetTester tester) async {
             await _boot(tester);
@@ -83,31 +82,34 @@ void main() {
         ),
         _Shot(
           '02_play',
-          s.es ? 'Cuatro cintas' : 'Four belts',
+          s.es ? 'Tres carriles' : 'Three spokes',
           s.es
-              ? 'Clasifica el más cercano al final.'
-              : 'Sort the one closest to the end.',
+              ? 'Un giro mueve todo el aro. Piensa rápido.'
+              : 'One turn moves the whole ring. Think fast.',
           (WidgetTester tester) async {
             await _openPlay(tester, s);
             final GyraPlayfield game = _playfield(tester);
-            await _reach(tester, game, 192);
+            await _reach(tester, game, 230);
             game.pauseRound();
-            await tester.pump(const Duration(milliseconds: 2600));
+            // Let banners and tips run out while nothing moves.
+            await tester.pump(const Duration(milliseconds: 6000));
             game.resumeRound();
-            _fillBelts(game);
-            await tester.pump();
+            _fillSpokes(game);
+            for (var i = 0; i < 10; i++) {
+              await tester.pump(const Duration(milliseconds: 30));
+            }
           },
         ),
         _Shot(
           '03_splash',
           s.es ? 'Nuevo color' : 'A new color',
           s.es
-              ? 'Y un cubo nuevo a la derecha.'
-              : 'And a new bin on the right.',
+              ? 'Cada vez más rápido. Sin techo.'
+              : 'Faster and faster. No ceiling.',
           (WidgetTester tester) async {
             await _openPlay(tester, s);
             final GyraPlayfield game = _playfield(tester);
-            await _reach(tester, game, 35.15);
+            await _reach(tester, game, 16.15);
             await tester.pump(const Duration(milliseconds: 200));
           },
         ),
@@ -257,17 +259,15 @@ Future<void> _reach(
   GyraPlayfield game,
   double clock,
 ) async {
-  var pointer = 1000;
   while (game.round.difficultyClock < clock && !game.round.isGameOver) {
     for (var step = 0; step < 25; step++) {
       game.update(0.02);
       final Ball? lead = game.round.lead;
-      if (lead != null &&
-          lead.kind != ObjectKind.bomb &&
-          lead.position > 0.74) {
-        landOn(game, lead.color);
-        game.releasePointer(pointer);
-        pointer += 1;
+      if (lead != null && lead.position > 0.72) {
+        final int steps = game.round.stepsToCatch(lead);
+        if (steps != 0) {
+          game.turn(clockwise: steps > 0);
+        }
       }
     }
     game.round.lives = 3;
@@ -275,24 +275,21 @@ Future<void> _reach(
   }
 }
 
-/// Places a full set of objects on the four belts.
-void _fillBelts(GyraPlayfield game) {
-  const List<ObjectColor> colors = <ObjectColor>[
-    ObjectColor.red,
-    ObjectColor.blue,
-    ObjectColor.yellow,
-    ObjectColor.green,
-    ObjectColor.purple,
-    ObjectColor.red,
-    ObjectColor.blue,
-    ObjectColor.yellow,
-  ];
-  for (var i = 0; i < colors.length; i++) {
+/// Places a ball on each spoke, a rainbow one among them, at readable
+/// heights.
+void _fillSpokes(GyraPlayfield game) {
+  game.round.objects.clear();
+  const List<double> heights = <double>[0.35, 0.6, 0.15, 0.8];
+  for (var lane = 0; lane < game.round.lanes; lane++) {
+    final ObjectColor color = game.round.segmentAt(
+      game.round.laneSlot(lane),
+      atRotation: game.round.rotation + 1,
+    );
     game.round.spawn(
-      color: colors[i],
-      lane: i % 4,
-      position: 0.18 + (i ~/ 4) * 0.38 + (i % 4) * 0.04,
-      kind: i == 3 ? ObjectKind.wild : ObjectKind.normal,
+      color: color,
+      lane: lane,
+      position: heights[lane % heights.length],
+      kind: lane == 2 ? ObjectKind.wild : ObjectKind.normal,
     );
   }
   game.syncHud();
