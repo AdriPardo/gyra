@@ -1,5 +1,7 @@
 # iOS TestFlight
 
+> **Gyra:** esta guía viene de Tangle; los ids, números y URL que cita son de Tangle. Lo que hay que hacer para Gyra está en [puesta-en-marcha.md](puesta-en-marcha.md).
+
 GitHub Actions archives GYRA and uploads it to TestFlight. Release signing is manual. CI imports one Apple Distribution certificate from secrets and downloads or creates the App Store profile with the App Store Connect API key. It does not create Apple Development certificates.
 
 The workflow is `.github/workflows/ios-testflight.yml`. It runs on `macos-latest` with Flutter **3.50.1**, on every push to `master` and when someone starts it by hand.
@@ -118,8 +120,8 @@ The six shots are the menu, a late round on four belts, a new-color splash, achi
 
 Privacy and support are live. Do not use `gyra-app.pages.dev` without the `-5wa` suffix; that host belongs to someone else.
 
-- Privacy: `https://gyra-app-5wa.pages.dev/privacy/`
-- Support: `https://gyra-app-5wa.pages.dev/support/`
+- Privacy: `https://gyra-game.pages.dev/privacy/`
+- Support: `https://gyra-game.pages.dev/support/`
 
 Those URLs are in `privacy_url.txt` and `support_url.txt` for `es-ES` and `en-US`. There is no marketing URL. The upload lane still requires the workflow inputs and rejects a placeholder host. Pass the same two URLs when you start **iOS metadata**.
 
@@ -153,8 +155,8 @@ Inputs:
 
 Inputs are prefilled, so Run workflow is enough:
 
-- `privacy_policy_url` — `https://gyra-app-5wa.pages.dev/privacy/`
-- `support_url` — `https://gyra-app-5wa.pages.dev/support/`
+- `privacy_policy_url` — `https://gyra-game.pages.dev/privacy/`
+- `support_url` — `https://gyra-game.pages.dev/support/`
 
 Same three API secrets as TestFlight. The key still needs the **Admin** role.
 

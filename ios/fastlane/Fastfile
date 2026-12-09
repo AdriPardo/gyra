@@ -12,14 +12,13 @@ require_relative "asc_key"
 
 TEAM_ID = "2Q5F3SY9XM"
 BUNDLE_ID = "com.gyraapp.game"
-ASC_APP_ID = "6841817894"
-# "GYRA" alone is already used by another App Store app. Each locale needs
+# Store names carry a subtitle in case "GYRA" alone is taken. Each locale needs
 # its own unique store name (30 characters max). The on-device name stays GYRA.
 STORE_NAMES = {
-  "en-US" => "GYRA: One More Round",
-  "es-ES" => "GYRA: Otra ronda"
+  "en-US" => "GYRA: Spin the Ring",
+  "es-ES" => "GYRA: Gira el aro"
 }.freeze
-MARKETING_VERSION = "1.0.5"
+MARKETING_VERSION = "1.0.0"
 
 def repo_root
   candidate = File.expand_path("../..", __dir__)
@@ -146,6 +145,14 @@ end
 
 # Adds Sign in with Apple to the App ID when it is missing. Does not touch
 # certificates. Safe to run on every TestFlight build.
+# Apple ID of the App Store Connect app record for BUNDLE_ID. Looked up, so
+# no number has to be copied into this file.
+def asc_app_id
+  app = Spaceship::ConnectAPI::App.find(BUNDLE_ID)
+  UI.user_error!("App Store Connect has no app for #{BUNDLE_ID}. Create it once (My Apps → +).") unless app
+  app.id
+end
+
 def ensure_sign_in_with_apple(api_key)
   Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.create(
     key_id: api_key[:key_id],
@@ -421,7 +428,7 @@ platform :ios do
     upload_to_testflight(
       api_key: asc_api_key,
       app_identifier: BUNDLE_ID,
-      apple_id: ASC_APP_ID,
+      apple_id: asc_app_id,
       skip_waiting_for_build_processing: true,
       skip_submission: true,
       uses_non_exempt_encryption: false

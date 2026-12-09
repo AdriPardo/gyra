@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 // Balance simulation: bots of different skill play endless rounds.
 // Run: dart run tool/simulate.dart
 import 'dart:math';

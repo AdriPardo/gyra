@@ -1,5 +1,7 @@
 # Google Play
 
+> **Gyra:** esta guía viene de Tangle; los ids, números y URL que cita son de Tangle. Lo que hay que hacer para Gyra está en [puesta-en-marcha.md](puesta-en-marcha.md).
+
 The Android application id is `com.gyraapp.game`, the same as the iOS bundle id. Release builds are signed with an upload key that is not in the repository. The Play workflow uploads only to the **internal** track. It never promotes to production.
 
 ## Secrets
@@ -11,7 +13,7 @@ The Android application id is `com.gyraapp.game`, the same as the iOS bundle id.
 | `ANDROID_KEY_ALIAS` | Key alias. The bootstrap uses `upload`. |
 | `ANDROID_KEY_PASSWORD` | Password of that key. |
 | `PLAY_SERVICE_ACCOUNT_JSON` | Play Console service-account JSON. Optional. When it is missing, the workflow keeps the `.aab` as an artifact and does not call Play. |
-| `GOOGLE_SERVICES_JSON` | Optional base64 of `google-services.json`. The Dart Firebase options in `lib/core/firebase_config.dart` already name the Android app in project `gyra-75a6f`. The native file is only applied when it is present. |
+| `GOOGLE_SERVICES_JSON` | Optional base64 of `google-services.json`. The Dart Firebase options in `lib/core/firebase_config.dart` already name the Android app in project `tangle-75a6f`. The native file is only applied when it is present. |
 | `ANDROID_BOOTSTRAP_PASSWORD` | Only for the keystore bootstrap, when `SECRETS_ADMIN_TOKEN` is not set. A password you invent. It decrypts the artifact. |
 | `SECRETS_ADMIN_TOKEN` | Optional token that can write Actions secrets. When it is set, the bootstrap writes the four `ANDROID_*` secrets and uploads nothing. |
 
@@ -86,7 +88,7 @@ Create the app with package name `com.gyraapp.game` if it does not exist yet. Th
 
 Paste the privacy policy URL. Supply does not send it:
 
-`https://gyra-app-5wa.pages.dev/privacy/`
+`https://gyra-game.pages.dev/privacy/`
 
 ## Listing text
 

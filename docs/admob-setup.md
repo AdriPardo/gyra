@@ -1,5 +1,7 @@
 # Anuncios con AdMob: qué hay que crear
 
+> **Gyra:** esta guía viene de Tangle; los ids, números y URL que cita son de Tangle. Lo que hay que hacer para Gyra está en [puesta-en-marcha.md](puesta-en-marcha.md).
+
 Los IDs reales de AdMob ya están configurados (cuenta
 `ca-app-pub-1413290666024098`). En las builds de **release** el juego carga
 esos bloques. En **debug** y **profile** sigue usando los IDs de prueba de
@@ -61,7 +63,7 @@ Pendiente:
 1. Completar los datos de pago y fiscales en AdMob (sin eso no cobras).
 2. **Vincular cada app a su ficha** de App Store / Play cuando estén
    publicadas, para que termine la revisión de AdMob.
-3. (Opcional) **Vincular a Firebase** el proyecto `gyra-75a6f`, para ver
+3. (Opcional) **Vincular a Firebase** el proyecto `tangle-75a6f`, para ver
    ingresos junto a la analítica.
 4. Antes de probar una release en un dispositivo, añádelo en
    AdMob → Configuración → **Dispositivos de prueba**. No pulses tus propios
@@ -71,7 +73,7 @@ Pendiente:
 
 1. **RGPD (Reglamento europeo)**: crea un mensaje, añade las dos apps, idiomas
    español e inglés, enlace a la política:
-   <https://gyra-app-5wa.pages.dev/privacy/> y publícalo.
+   <https://gyra-game.pages.dev/privacy/> y publícalo.
 2. **Mensaje de explicación de IDFA (iOS)**: créalo y publícalo. Es la pantalla
    que Google enseña antes del aviso de Apple; mejora el porcentaje de "Permitir".
    Si no lo creas, el juego lanza igualmente el aviso de Apple.
@@ -80,7 +82,7 @@ Pendiente:
 
 AdMob te da una línea tipo
 `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`. Súbela como
-`https://gyra-app-5wa.pages.dev/app-ads.txt` (la web de desarrollador de las
+`https://gyra-game.pages.dev/app-ads.txt` (la web de desarrollador de las
 fichas de las tiendas). Sin ese archivo AdMob reduce los anuncios que sirve.
 
 ## 5. App Store Connect

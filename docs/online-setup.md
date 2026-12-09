@@ -1,10 +1,12 @@
 # Rankings, ligas y cuentas (Firebase)
 
+> **Gyra:** esta guía viene de Tangle; los ids, números y URL que cita son de Tangle. Lo que hay que hacer para Gyra está en [puesta-en-marcha.md](puesta-en-marcha.md).
+
 El juego ya trae el código. Hasta que hagas estos pasos, la pantalla
 «Ligas y ranking» muestra «Los rankings necesitan conexión» y Ajustes no
 ofrece iniciar sesión. Nada se rompe: se sigue jugando igual.
 
-Proyecto: `gyra-75a6f` (el mismo de la analítica).
+Proyecto: `tangle-75a6f` (el mismo de la analítica).
 
 ## Qué hay
 
@@ -76,7 +78,7 @@ jugadores entra en la capa gratuita, pero pon una alerta:
 
 ## 3. Authentication
 
-Hecho en Firebase (`gyra-75a6f`):
+Hecho en Firebase (`tangle-75a6f`):
 
 - Anónimo, Google y Apple están habilitados.
 - Las huellas SHA de la clave de subida ya están en la app Android.
@@ -144,7 +146,7 @@ Desde un ordenador con Node 22:
 cd backend
 npm --prefix functions ci
 npx firebase-tools login
-npx firebase-tools deploy --only functions,firestore --project gyra-75a6f
+npx firebase-tools deploy --only functions,firestore --project tangle-75a6f
 ```
 
 La primera vez tarda unos minutos y puede pedir que actives APIs (Cloud

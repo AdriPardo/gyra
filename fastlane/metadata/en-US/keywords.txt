@@ -1,1 +1,1 @@
-puzzle,casual,color,sorting,reflex,offline,arcade,bins,conveyor,tap,free
+ring,spin,color,reflex,wheel,balls,arcade,casual,fast,switch,league,offline

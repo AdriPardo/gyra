@@ -1,5 +1,7 @@
 # Notificaciones push
 
+> **Gyra:** esta guía viene de Tangle; los ids, números y URL que cita son de Tangle. Lo que hay que hacer para Gyra está en [puesta-en-marcha.md](puesta-en-marcha.md).
+
 ## Qué hay
 
 **Recordatorios locales** (no necesitan servidor). Cada vez que el jugador sale del juego, se programan en el propio móvil y se borran al volver:
@@ -30,7 +32,7 @@ Los recordatorios locales funcionan sin esto. Los push del servidor en iPhone, n
 1. Entra en [developer.apple.com → Certificates, IDs & Profiles → Keys](https://developer.apple.com/account/resources/authkeys/list) y pulsa **+**.
 2. Ponle un nombre (por ejemplo "GYRA APNs"), marca **Apple Push Notifications service (APNs)**, y en la configuración elige el entorno **Sandbox & Production**.
 3. Descarga el archivo `.p8` (solo se puede descargar una vez) y apunta el **Key ID**.
-4. En la [consola de Firebase](https://console.firebase.google.com/project/gyra-75a6f/settings/cloudmessaging) → Configuración del proyecto → **Cloud Messaging** → Configuración de la app de Apple → **Clave de autenticación de APNs** → Subir. Sube el `.p8`, el Key ID y el Team ID `2Q5F3SY9XM`.
+4. En la [consola de Firebase](https://console.firebase.google.com/project/tangle-75a6f/settings/cloudmessaging) → Configuración del proyecto → **Cloud Messaging** → Configuración de la app de Apple → **Clave de autenticación de APNs** → Subir. Sube el `.p8`, el Key ID y el Team ID `2Q5F3SY9XM`.
 
 La capacidad Push Notifications del App ID y el perfil de distribución los activa el CI solo en el siguiente build de TestFlight (`ensure_push_notifications` en `ios/fastlane/Fastfile`). No hace falta tocarlo a mano.
 
