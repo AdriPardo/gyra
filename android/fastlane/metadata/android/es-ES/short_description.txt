@@ -1,0 +1,1 @@
+Gira el aro y atrapa cada bola con su color. Cada vez más rápido.
