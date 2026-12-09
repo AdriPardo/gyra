@@ -9,7 +9,8 @@ import 'package:gyra/services/analytics.dart';
 import 'package:gyra/services/gyra_services.dart';
 import 'package:gyra/shell/gyra_app.dart';
 
-int _pointer = 1000;
+import 'support/ring.dart';
+
 
 void main() {
   Future<(GyraServices, LocalAdGateway, GyraPlayfield)> startRound(
@@ -53,11 +54,11 @@ void main() {
     game.round.objects.clear();
     for (var i = 0; i < 4; i++) {
       game.round.spawn(color: ObjectColor.blue, position: 0.3);
-      game.pressContainer(_pointer++, ObjectColor.blue);
+      landOn(game, ObjectColor.blue);
     }
     for (var i = 0; i < 10 && !game.round.isGameOver; i++) {
       game.round.spawn(color: ObjectColor.red, position: 0.3);
-      game.pressContainer(_pointer++, ObjectColor.blue);
+      landOn(game, ObjectColor.blue);
     }
     expect(game.round.isGameOver, isTrue);
     game.syncHud();

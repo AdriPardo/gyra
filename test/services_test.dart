@@ -14,9 +14,11 @@ import 'package:gyra/services/audio.dart';
 import 'package:gyra/services/rewards.dart';
 import 'package:gyra/services/gyra_services.dart';
 
+import 'support/ring.dart';
+
 void main() {
   const RoundConfig quiet = RoundConfig(
-    beltSpeed: 1,
+    fallSpeed: 1,
     spawnInterval: 30,
     difficultySteps: <DifficultyStep>[],
   );
@@ -25,7 +27,7 @@ void main() {
     final Round round = Round(config: quiet);
     for (var i = 0; i < 3; i++) {
       round.spawn(color: ObjectColor.red, position: 0.2);
-      round.classify(ObjectColor.blue);
+      land(round, ObjectColor.blue);
     }
     return round;
   }

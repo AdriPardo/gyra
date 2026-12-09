@@ -8,17 +8,19 @@ import 'package:gyra/progression/missions.dart';
 import 'package:gyra/progression/player_progress.dart';
 import 'package:gyra/progression/player_save.dart';
 import 'package:gyra/progression/shop.dart';
-import 'package:gyra/rules/classification.dart';
+import 'package:gyra/rules/landing.dart';
 import 'package:gyra/rules/difficulty.dart';
 import 'package:gyra/rules/object_color.dart';
 import 'package:gyra/rules/round.dart';
 import 'package:gyra/rules/round_config.dart';
 import 'package:gyra/rules/round_event.dart';
 
+import 'support/ring.dart';
+
 Round quiet({List<DifficultyStep> steps = const <DifficultyStep>[]}) {
   return Round(
     config: RoundConfig(
-      beltSpeed: 0.2,
+      fallSpeed: 0.2,
       spawnInterval: 60,
       noveltyGap: 0,
       difficultySteps: steps,
@@ -32,8 +34,8 @@ void main() {
       final Round round = quiet();
       round.objects.clear();
       round.spawn(color: ObjectColor.red, kind: ObjectKind.wild, position: 0.2);
-      final ClassificationResult result = round.classify(ObjectColor.yellow);
-      expect(result.verdict, ClassificationVerdict.correct);
+      final Landing result = land(round, ObjectColor.yellow);
+      expect(result.verdict, LandingVerdict.correct);
       expect(result.pointsAwarded, 20);
       expect(round.combo, 1);
     });
@@ -42,8 +44,8 @@ void main() {
       final Round round = quiet();
       round.objects.clear();
       round.spawn(color: ObjectColor.red, kind: ObjectKind.bomb, position: 0.3);
-      final ClassificationResult tapped = round.classify(ObjectColor.red);
-      expect(tapped.verdict, ClassificationVerdict.wrong);
+      final Landing tapped = land(round, ObjectColor.red);
+      expect(tapped.verdict, LandingVerdict.wrong);
       expect(round.lives, 2);
       expect(round.lastEvent, RoundEvent.bomb);
 
@@ -74,7 +76,7 @@ void main() {
       round.tick(0.6);
       expect(chameleon.switched, isTrue);
       expect(chameleon.color, next);
-      expect(round.classify(next).verdict, ClassificationVerdict.correct);
+      expect(land(round, next).verdict, LandingVerdict.correct);
     });
 
     test('a coin object adds a collected coin', () {
@@ -85,7 +87,7 @@ void main() {
         kind: ObjectKind.coin,
         position: 0.2,
       );
-      round.classify(ObjectColor.blue);
+      land(round, ObjectColor.blue);
       expect(round.coinsCollected, 1);
     });
   });
@@ -95,9 +97,9 @@ void main() {
       final Round round = quiet();
       round.objects.clear();
       round.spawn(color: ObjectColor.red, position: 0.5);
-      expect(round.classify(ObjectColor.red).perfect, isFalse);
+      expect(land(round, ObjectColor.red).perfect, isFalse);
       round.spawn(color: ObjectColor.red, position: 0.8);
-      final ClassificationResult late = round.classify(ObjectColor.red);
+      final Landing late = land(round, ObjectColor.red);
       expect(late.perfect, isTrue);
       expect(late.pointsAwarded, 15);
       expect(round.perfectSorts, 1);
@@ -110,15 +112,15 @@ void main() {
         round.objects.clear();
         for (var i = 0; i < 15; i++) {
           round.spawn(color: ObjectColor.red, position: 0.2);
-          round.classify(ObjectColor.red);
+          land(round, ObjectColor.red);
         }
         expect(round.feverActive, isTrue);
         expect(round.feversReached, 1);
         round.spawn(color: ObjectColor.red, position: 0.2);
         // Combo 16 is x3, then fever doubles it.
-        expect(round.classify(ObjectColor.red).pointsAwarded, 10 * 3 * 2);
+        expect(land(round, ObjectColor.red).pointsAwarded, 10 * 3 * 2);
         round.spawn(color: ObjectColor.red, position: 0.2);
-        round.classify(ObjectColor.blue);
+        land(round, ObjectColor.blue);
         expect(round.feverActive, isFalse);
       },
     );
@@ -156,23 +158,26 @@ void main() {
       expect(round.spawn()!.kind, ObjectKind.bomb);
     });
 
-    test('an object on the faster belt can overtake and become the lead', () {
+    test('the lead is the ball that lands first, on any spoke', () {
       final Round round = Round(
         config: const RoundConfig(
           spawnInterval: 60,
+          openingColors: 4,
           openingLanes: 2,
+          laneSpeedFactors: <double>[1, 2],
           difficultySteps: <DifficultyStep>[],
         ),
       );
-      final slow = round.spawn(color: ObjectColor.red, lane: 0, position: 0.4)!;
+      final slow = round.spawn(color: ObjectColor.red, lane: 0, position: 0.6)!;
       final fast = round.spawn(
         color: ObjectColor.blue,
         lane: 1,
-        position: 0.35,
+        position: 0.1,
       )!;
+      // The fast spoke covers 0.9 in more time than the slow one covers 0.4.
+      expect(round.timeToLand(fast), greaterThan(round.timeToLand(slow)));
       expect(round.lead, same(slow));
-      round.tick(1);
-      expect(fast.position, greaterThan(slow.position));
+      fast.position = 0.3;
       expect(round.lead, same(fast));
     });
 
@@ -203,11 +208,11 @@ void main() {
       round.objects.clear();
       for (var i = 0; i < 40; i++) {
         round.spawn(color: ObjectColor.red, position: 0.2);
-        round.classify(ObjectColor.red);
+        land(round, ObjectColor.red);
       }
       for (var i = 0; i < 3; i++) {
         round.spawn(color: ObjectColor.red, position: 0.2);
-        round.classify(ObjectColor.blue);
+        land(round, ObjectColor.blue);
       }
       final RoundSettlement settlement = progress.finish(round);
       expect(settlement.xpGained, greaterThan(0));
@@ -238,11 +243,11 @@ void main() {
         round.objects.clear();
         for (var i = 0; i < 30; i++) {
           round.spawn(color: ObjectColor.values[i % 3], position: 0.8);
-          round.classify(ObjectColor.values[i % 3]);
+          land(round, ObjectColor.values[i % 3]);
         }
         for (var i = 0; i < 3; i++) {
           round.spawn(color: ObjectColor.red, position: 0.2);
-          round.classify(ObjectColor.blue);
+          land(round, ObjectColor.blue);
         }
         progress.finish(round);
       }

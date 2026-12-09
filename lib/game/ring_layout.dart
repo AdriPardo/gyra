@@ -18,13 +18,21 @@ class RingLayout {
     required this.ballSize,
     required this.segments,
     required this.slots,
+    required this.centerShare,
   });
+
+  /// Height of the ring's center, as a share of the viewport, for these
+  /// spokes. With only the top spoke the ring sits low, so the fall is long
+  /// and readable. With a spoke below it, the ring moves to the middle.
+  static double centerShareFor(List<int> slots) =>
+      slots.every((int slot) => slot == 0) ? 0.64 : 0.5;
 
   factory RingLayout(
     double rawWidth,
     double rawHeight, {
     int segments = 3,
     List<int> slots = const <int>[0],
+    double? centerShare,
   }) {
     final double width = rawWidth.isFinite && rawWidth > 0 ? rawWidth : 1;
     final double height = rawHeight.isFinite && rawHeight > 0 ? rawHeight : 1;
@@ -36,13 +44,8 @@ class RingLayout {
     }
     final double thickness = radius * 0.36;
     var ballSize = (radius * 0.42).clamp(22.0, 62.0);
-    // With one spoke the ring sits low, so the fall is long and readable.
-    // With a spoke below it, the ring moves to the middle.
-    final bool onlyTop = slots.every((int slot) => slot == 0);
-    final Offset center = Offset(
-      width / 2,
-      onlyTop ? height * 0.64 : height * 0.5,
-    );
+    final double share = centerShare ?? centerShareFor(slots);
+    final Offset center = Offset(width / 2, height * share);
     const double margin = 10;
     final double outer = radius + thickness / 2;
     var spokeLength = double.infinity;
@@ -80,6 +83,7 @@ class RingLayout {
       ballSize: ballSize,
       segments: n,
       slots: List<int>.unmodifiable(slots),
+      centerShare: share,
     );
   }
 
@@ -100,6 +104,9 @@ class RingLayout {
 
   /// Slot each spoke points at, by spoke index.
   final List<int> slots;
+
+  /// Height of the center as a share of [height].
+  final double centerShare;
 
   double get outerRadius => radius + thickness / 2;
 

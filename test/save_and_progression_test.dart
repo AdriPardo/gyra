@@ -18,6 +18,8 @@ import 'package:gyra/rules/round.dart';
 import 'package:gyra/rules/round_config.dart';
 import 'package:gyra/rules/round_result.dart';
 
+import 'support/ring.dart';
+
 void main() {
   test('first launch uses defaults', () async {
     final Directory dir = await Directory.systemTemp.createTemp('gyra_new');
@@ -139,7 +141,7 @@ void main() {
     );
     for (var i = 0; i < 5; i++) {
       round.spawn(color: ObjectColor.red, position: 0.2);
-      round.classify(ObjectColor.red);
+      land(round, ObjectColor.red);
     }
     expect(round.score, 60);
     // Round challenges are hard now: a 60-point start completes none.
@@ -147,11 +149,11 @@ void main() {
     expect(progress.save.coins, 0);
 
     round.spawn(color: ObjectColor.red, position: 0.2);
-    round.classify(ObjectColor.blue);
+    land(round, ObjectColor.blue);
     round.spawn(color: ObjectColor.red, position: 0.2);
-    round.classify(ObjectColor.blue);
+    land(round, ObjectColor.blue);
     round.spawn(color: ObjectColor.red, position: 0.2);
-    round.classify(ObjectColor.blue);
+    land(round, ObjectColor.blue);
     expect(round.isGameOver, isTrue);
 
     final RoundSettlement settlement = progress.finish(round);
@@ -275,10 +277,10 @@ void main() {
     const RoundConfig config = RoundConfig(difficultySteps: <DifficultyStep>[]);
     final Round round = Round(config: config);
     round.spawn(color: ObjectColor.red, position: 0.4);
-    round.classify(ObjectColor.red);
+    land(round, ObjectColor.red);
     expect(round.score, config.pointsPerCorrect);
     expect(round.lives, config.startingLives);
-    expect(round.beltSpeed, config.beltSpeed);
+    expect(round.fallSpeed, closeTo(config.fallSpeed, 1e-6));
 
     expect(
       buyCosmetic(const PlayerSave.initial(), CosmeticIds.themeTide).denial,
@@ -292,7 +294,7 @@ void main() {
 
   test('second chance restores one life once and slow motion wears off', () {
     const RoundConfig config = RoundConfig(
-      beltSpeed: 1,
+      fallSpeed: 1,
       spawnInterval: 30,
       difficultySteps: <DifficultyStep>[],
       slowMotionFactor: 0.5,
@@ -310,7 +312,7 @@ void main() {
     expect(chance.canUse(round, save), isFalse);
 
     round.spawn(color: ObjectColor.red, position: 0.2);
-    round.classify(ObjectColor.blue);
+    land(round, ObjectColor.blue);
     expect(round.lives, 2);
     save = chance.use(round, save)!;
     expect(round.lives, 3);
@@ -321,14 +323,14 @@ void main() {
     round.spawn(color: ObjectColor.red, position: 0);
     expect(slow.use(round, save), isNotNull);
     round.tick(0.4);
-    expect(round.beltSpeed, 0.5);
+    expect(round.fallSpeed, 0.5);
     expect(round.spawnInterval, 30);
     expect(round.objects.last.position, closeTo(0.2, 0.000001));
     round.tick(0.4);
     expect(round.elapsed, closeTo(0.8, 0.000001));
-    expect(round.beltSpeed, 0.5);
+    expect(round.fallSpeed, 0.5);
     round.tick(0.4);
-    expect(round.beltSpeed, 1);
+    expect(round.fallSpeed, 1);
     expect(round.score, 0);
     expect(round.lives, 3);
   });

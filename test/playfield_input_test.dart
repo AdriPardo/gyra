@@ -1,60 +1,58 @@
 import 'package:flame/game.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'package:gyra/game/gyra_playfield.dart';
-import 'package:gyra/rules/object_color.dart';
+import 'package:gyra/rules/difficulty.dart';
 import 'package:gyra/rules/round.dart';
 import 'package:gyra/rules/round_config.dart';
 
 void main() {
-  testWidgets('one pointer classifies the lead once and bins stay on screen', (
+  testWidgets('a tap on the right turns clockwise, on the left back', (
     WidgetTester tester,
   ) async {
-    tester.view.physicalSize = const Size(390, 700);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    final Round round = Round(
-      config: const RoundConfig(spawnInterval: 30),
-      scriptedColors: const <ObjectColor>[ObjectColor.red],
+    final GyraPlayfield game = GyraPlayfield(
+      round: Round(
+        config: const RoundConfig(
+          spawnInterval: 1000,
+          difficultySteps: <DifficultyStep>[],
+        ),
+      ),
     );
-    final GyraPlayfield game = GyraPlayfield(round: round);
-
-    await tester.pumpWidget(GameWidget<GyraPlayfield>(game: game));
+    var clicks = 0;
+    game.onTurn = () => clicks += 1;
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
+          child: SizedBox(
+            width: 400,
+            height: 700,
+            child: GameWidget<GyraPlayfield>(game: game),
+          ),
+        ),
+      ),
+    );
     await tester.pump();
-    await game.loaded;
+    await tester.pump(const Duration(milliseconds: 50));
+    final Offset origin = tester.getTopLeft(
+      find.byType(GameWidget<GyraPlayfield>),
+    );
+    await tester.tapAt(origin + const Offset(340, 400));
     await tester.pump();
-
-    expect(game.canvasSize.x, closeTo(390, 1));
-    expect(game.canvasSize.y, closeTo(700, 1));
-    expect(game.round.lead?.color, ObjectColor.red);
-    expect(game.round.lives, 3);
-
-    final Vector2 mapped = game.camera.localToGlobal(Vector2(12, 34));
-    expect(mapped.x, closeTo(12, 1));
-    expect(mapped.y, closeTo(34, 1));
-
-    for (final frame in game.layout.frames) {
-      expect(frame.left, greaterThanOrEqualTo(0));
-      expect(frame.top, greaterThanOrEqualTo(0));
-      expect(frame.right, lessThanOrEqualTo(game.canvasSize.x + 0.5));
-      expect(frame.bottom, lessThanOrEqualTo(game.canvasSize.y + 0.5));
-    }
-
-    game.pressContainer(4, ObjectColor.red);
-    expect(game.round.score, 10);
-    expect(game.round.lives, 3);
-    expect(game.hud.value.score, 10);
-
-    game.pressContainer(4, ObjectColor.red);
-    expect(game.round.score, 10);
-    expect(game.round.lives, 3);
-
-    game.releasePointer(4);
-    game.pressContainer(5, ObjectColor.blue);
-    expect(game.round.score, 10);
-    expect(game.round.lives, 3);
-    expect(game.round.isGameOver, isFalse);
+    expect(game.round.rotation, 1);
+    await tester.tapAt(origin + const Offset(40, 400));
+    await tester.pump();
+    await tester.tapAt(origin + const Offset(40, 200));
+    await tester.pump();
+    expect(game.round.rotation, -1);
+    expect(clicks, 3);
+    game.pauseRound();
+    await tester.tapAt(origin + const Offset(340, 400));
+    await tester.pump();
+    expect(game.round.rotation, -1);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+    game.hud.dispose();
   });
 }

@@ -7,6 +7,8 @@ import 'package:gyra/rules/round_snapshot.dart';
 import 'package:gyra/shell/play_hud.dart';
 import 'package:gyra/shell/gyra_app.dart';
 
+import 'support/ring.dart';
+
 void main() {
   Future<void> usePortraitSurface(WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -70,7 +72,7 @@ void main() {
       expect(find.text('Play'), findsOneWidget);
 
       await openRoute(tester, 'Achievements');
-      expect(find.text('Sorting machine'), findsOneWidget);
+      expect(find.text('Ball catcher'), findsOneWidget);
       await tester.tap(find.text('Round challenges'));
       await tester.pumpAndSettle();
       expect(find.text('Reach 2000 points'), findsOneWidget);
@@ -86,7 +88,7 @@ void main() {
       );
       expect(find.text('Reach a combo of 100'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text('Sort 100 objects in one round'),
+        find.text('Catch 100 balls in one round'),
         400,
         scrollable: find
             .descendant(
@@ -95,7 +97,7 @@ void main() {
             )
             .first,
       );
-      expect(find.text('Sort 100 objects in one round'), findsOneWidget);
+      expect(find.text('Catch 100 balls in one round'), findsOneWidget);
       await goBack(tester);
 
       await openRoute(tester, 'Shop');
@@ -131,7 +133,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
 
       // First round: the tutorial notice shows and can be dismissed.
-      expect(find.textContaining('glowing object'), findsOneWidget);
+      expect(find.textContaining('spin the ring'), findsOneWidget);
       expect(find.text('Best 0'), findsOneWidget);
       final GyraPlayfield game = tester
           .widget<GameWidget<GyraPlayfield>>(
@@ -144,12 +146,12 @@ void main() {
       await tester.tap(find.text('Got it'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.textContaining('glowing object'), findsNothing);
+      expect(find.textContaining('spin the ring'), findsNothing);
 
       await tester.tap(find.bySemanticsLabel('Pause'));
       await tester.pump();
       expect(find.text('Resume'), findsOneWidget);
-      expect(find.text('The belt is frozen.'), findsOneWidget);
+      expect(find.text('The ring is frozen.'), findsOneWidget);
 
       await tester.tap(find.text('Resume'));
       await tester.pump();
@@ -177,11 +179,11 @@ void main() {
     game.round.objects.clear();
     for (var i = 0; i < 6; i++) {
       game.round.spawn(color: ObjectColor.blue, position: 0.3);
-      game.pressContainer(100 + i, ObjectColor.blue);
+      landOn(game, ObjectColor.blue);
     }
     for (var i = 0; i < 3; i++) {
       game.round.spawn(color: ObjectColor.red, position: 0.3);
-      game.pressContainer(200 + i, ObjectColor.blue);
+      landOn(game, ObjectColor.blue);
     }
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));

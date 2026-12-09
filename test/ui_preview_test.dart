@@ -12,7 +12,7 @@ import 'package:gyra/online/online_models.dart';
 import 'package:gyra/online/online_service.dart';
 import 'package:gyra/progression/player_progress.dart';
 import 'package:gyra/progression/player_save.dart';
-import 'package:gyra/rules/belt_object.dart';
+import 'package:gyra/rules/ball.dart';
 import 'package:gyra/rules/object_color.dart';
 import 'package:gyra/services/ad_gateway.dart';
 import 'package:gyra/services/analytics.dart';
@@ -23,6 +23,8 @@ import 'package:gyra/services/gyra_services.dart';
 import 'package:gyra/shell/gyra_app.dart';
 import 'package:gyra/shell/gyra_theme.dart';
 import 'package:gyra/shell/gyra_widgets.dart';
+
+import 'support/ring.dart';
 
 import 'online_test.dart' show FakeOnline;
 import 'purchases_test.dart' show FakeStore;
@@ -134,19 +136,17 @@ void main() {
         .game!;
   }
 
-  /// Plays the round forward perfectly without rendering, sorting each lead
-  /// object late (in the perfect zone) and letting bombs pass.
+  /// Plays the round forward perfectly without rendering: the ring turns
+  /// into place late, in the clutch stretch, for every next ball.
   void autoplay(GyraPlayfield game, double seconds) {
-    var pointer = 1000;
     for (double t = 0; t < seconds; t += 0.02) {
       game.update(0.02);
-      final BeltObject? lead = game.round.lead;
-      if (lead != null &&
-          lead.kind != ObjectKind.bomb &&
-          lead.position > 0.74) {
-        game.pressContainer(pointer, lead.color);
-        game.releasePointer(pointer);
-        pointer += 1;
+      final Ball? lead = game.round.lead;
+      if (lead != null && lead.position > 0.72) {
+        final int steps = game.round.stepsToCatch(lead);
+        if (steps != 0) {
+          game.turn(clockwise: steps > 0);
+        }
       }
     }
   }
@@ -325,7 +325,7 @@ void main() {
     await shot(tester, '02_tutorial');
   });
 
-  testWidgets('late round with more belts and colors', (tester) async {
+  testWidgets('late round with more spokes and colors', (tester) async {
     if (!on) return;
     await fonts(tester);
     await boot(tester, save: veteran);
@@ -347,10 +347,11 @@ void main() {
       await shot(tester, name);
     }
 
-    await reach(35.1, '03_new_color');
-    await reach(48, '04_two_belts');
-    await reach(110.1, '10_three_belts');
-    await reach(200, '11_four_belts');
+    await reach(16.1, '03_new_color');
+    await reach(40, '04_four_colors');
+    await reach(64, '05_two_spokes');
+    await reach(140, '10_waves');
+    await reach(190, '11_three_spokes');
     while (!game.round.swapsActive) {
       autoplay(game, 0.05);
       game.round.lives = 3;
@@ -380,7 +381,7 @@ void main() {
     for (var i = 0; i < 3; i++) {
       game.round.objects.clear();
       game.round.spawn(color: ObjectColor.red, position: 0.3);
-      game.pressContainer(9000 + i, ObjectColor.blue);
+      landOn(game, ObjectColor.blue);
     }
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
@@ -403,7 +404,7 @@ void main() {
     for (var i = 0; i < 3; i++) {
       game.round.objects.clear();
       game.round.spawn(color: ObjectColor.red, position: 0.3);
-      game.pressContainer(9000 + i, ObjectColor.blue);
+      landOn(game, ObjectColor.blue);
     }
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 1500));
@@ -591,7 +592,7 @@ void main() {
     for (var i = 0; i < 3; i++) {
       game.round.objects.clear();
       game.round.spawn(color: ObjectColor.red, position: 0.3);
-      game.pressContainer(9000 + i, ObjectColor.blue);
+      landOn(game, ObjectColor.blue);
     }
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));

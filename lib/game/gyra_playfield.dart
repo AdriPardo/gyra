@@ -93,6 +93,10 @@ class GyraPlayfield extends FlameGame {
   double _shownRotation = 0;
   double _swapAt = -10;
 
+  /// Height of the ring's center as a share of the viewport. Eases toward
+  /// the layout's target when a spoke from below arrives, so nothing jumps.
+  double? _centerShare;
+
   double get clock => _clock;
 
   /// The ring's drawn rotation, in segments. It eases toward
@@ -105,12 +109,17 @@ class GyraPlayfield extends FlameGame {
     final double height = hasLayout ? canvasSize.y : 0;
     final int segments = round.activeColors;
     final int lanes = round.lanes;
+    final double target = RingLayout.centerShareFor(
+      <int>[for (var i = 0; i < lanes; i++) round.laneSlot(i)],
+    );
+    final double share = _centerShare ??= target;
     final RingLayout? cached = _layout;
     if (cached != null &&
         _layoutW == width &&
         _layoutH == height &&
         _layoutSegments == segments &&
-        _layoutLanes == lanes) {
+        _layoutLanes == lanes &&
+        cached.centerShare == share) {
       return cached;
     }
     _layoutW = width;
@@ -122,7 +131,21 @@ class GyraPlayfield extends FlameGame {
       height,
       segments: segments,
       slots: <int>[for (var i = 0; i < lanes; i++) round.laneSlot(i)],
+      centerShare: share,
     );
+  }
+
+  void _easeCenter(double dt) {
+    final double target = RingLayout.centerShareFor(
+      <int>[for (var i = 0; i < round.lanes; i++) round.laneSlot(i)],
+    );
+    final double? now = _centerShare;
+    if (now == null || reduceMotion) {
+      _centerShare = target;
+      return;
+    }
+    final double next = now + (target - now) * math.min(1, dt * 4);
+    _centerShare = (next - target).abs() < 0.001 ? target : next;
   }
 
   bool get showMissFlash => _clock < _missUntil;
@@ -183,6 +206,7 @@ class GyraPlayfield extends FlameGame {
       if (_shake > 0) {
         _shake = math.max(0, _shake - step * 3);
       }
+      _easeCenter(step);
       final double target = round.rotation.toDouble();
       if (reduceMotion) {
         _shownRotation = target;
@@ -279,6 +303,7 @@ class GyraPlayfield extends FlameGame {
     _seenEventSerial = 0;
     _shownRotation = 0;
     _swapAt = -10;
+    _centerShare = null;
     round.takeLandings();
     _noteSpawns();
     final List<_Transient> transient = world.children
@@ -760,14 +785,15 @@ class _Ring extends Component with HasGameReference<GyraPlayfield> {
         _notch,
       );
     }
-    // Combo count in the hub.
-    if (round.combo >= 2) {
+    // Combo count in the hub, unless a swap warning needs the space.
+    if (round.combo >= 2 && round.pendingSwap == null) {
       if (_comboValue != round.combo) {
         _comboValue = round.combo;
         _combo = TextPainter(
           text: TextSpan(
             text: '${round.combo}',
             style: TextStyle(
+              fontFamily: 'Roboto',
               color: round.feverActive
                   ? PlayfieldPalette.gold
                   : PlayfieldPalette.cream,
@@ -842,7 +868,7 @@ class _SwapCue extends Component with HasGameReference<GyraPlayfield> {
 
   final Paint _outline = Paint()
     ..style = PaintingStyle.stroke
-    ..strokeCap = StrokeCap.round;
+    ..strokeCap = StrokeCap.butt;
   final Paint _fill = Paint()
     ..color = PlayfieldPalette.gold
     ..style = PaintingStyle.stroke
@@ -903,6 +929,7 @@ class _SwapCue extends Component with HasGameReference<GyraPlayfield> {
       text: TextSpan(
         text: game.labels.swap,
         style: const TextStyle(
+          fontFamily: 'Roboto',
           color: PlayfieldPalette.cream,
           fontSize: 16,
           fontWeight: FontWeight.w900,
@@ -1030,6 +1057,7 @@ class _FloatingText extends Component with _Transient {
          text: TextSpan(
            text: text,
            style: TextStyle(
+             fontFamily: 'Roboto',
              color: color,
              fontSize: size,
              fontWeight: FontWeight.w900,

@@ -12,14 +12,16 @@ import 'package:gyra/rules/round.dart';
 import 'package:gyra/rules/round_config.dart';
 import 'package:gyra/shell/strings.dart';
 
+import 'support/ring.dart';
+
 Round sortedRound(int count) {
   final Round round = Round(
-    config: const RoundConfig(beltSpeed: 0.2, spawnInterval: 60),
+    config: const RoundConfig(fallSpeed: 0.2, spawnInterval: 60),
   )..begin();
   round.objects.clear();
   for (var i = 0; i < count; i++) {
     round.spawn(color: ObjectColor.red, position: 0.2);
-    round.classify(ObjectColor.red);
+    land(round, ObjectColor.red);
   }
   return round;
 }

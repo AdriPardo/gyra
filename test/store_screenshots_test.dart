@@ -12,7 +12,7 @@ import 'package:gyra/progression/cosmetics.dart';
 import 'package:gyra/progression/missions.dart';
 import 'package:gyra/progression/player_progress.dart';
 import 'package:gyra/progression/player_save.dart';
-import 'package:gyra/rules/belt_object.dart';
+import 'package:gyra/rules/ball.dart';
 import 'package:gyra/rules/object_color.dart';
 import 'package:gyra/services/analytics.dart';
 import 'package:gyra/services/gyra_services.dart';
@@ -20,6 +20,8 @@ import 'package:gyra/shell/strings.dart';
 import 'package:gyra/shell/gyra_app.dart';
 import 'package:gyra/shell/gyra_colors.dart';
 import 'package:gyra/shell/gyra_theme.dart';
+
+import 'support/ring.dart';
 
 /// Store frames. Off unless STORE_SCREENSHOTS=1, so `flutter test` stays fast.
 ///
@@ -259,11 +261,11 @@ Future<void> _reach(
   while (game.round.difficultyClock < clock && !game.round.isGameOver) {
     for (var step = 0; step < 25; step++) {
       game.update(0.02);
-      final BeltObject? lead = game.round.lead;
+      final Ball? lead = game.round.lead;
       if (lead != null &&
           lead.kind != ObjectKind.bomb &&
           lead.position > 0.74) {
-        game.pressContainer(pointer, lead.color);
+        landOn(game, lead.color);
         game.releasePointer(pointer);
         pointer += 1;
       }

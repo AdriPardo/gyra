@@ -475,6 +475,10 @@ class Round {
     return true;
   }
 
+  /// Ends the grace window that follows a lost life, so the next wrong
+  /// landing costs a life again. For tests and balance tools.
+  void endGrace() => _graceUntil = -1;
+
   /// Turns the ring one segment: [clockwise] true moves every segment one
   /// slot clockwise. Ignored while paused, frozen, or over. Returns whether
   /// the ring moved.

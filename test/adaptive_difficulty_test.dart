@@ -4,11 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gyra/progression/player_save.dart';
 import 'package:gyra/progression/skill.dart';
 import 'package:gyra/rules/adaptive_pace.dart';
-import 'package:gyra/rules/belt_object.dart';
+import 'package:gyra/rules/ball.dart';
 import 'package:gyra/rules/object_color.dart';
 import 'package:gyra/rules/round.dart';
 import 'package:gyra/rules/round_config.dart';
 import 'package:gyra/rules/round_result.dart';
+
+import 'support/ring.dart';
 
 /// A simple player: sorts the lead object once it passes [reactAt] and they
 /// are ready again ([reaction] seconds after their last tap). Each extra color
@@ -33,8 +35,9 @@ RoundResult simulate({
   double readyAt = 0;
   for (double t = 0; t < limit && !round.isGameOver; t += 1 / 60) {
     round.tick(1 / 60);
-    final BeltObject? lead = round.lead;
+    final Ball? lead = round.lead;
     if (lead == null ||
+        round.frozen ||
         lead.position < reactAt ||
         decided == lead.id ||
         t < readyAt) {
@@ -48,12 +51,12 @@ RoundResult simulate({
     final double chance =
         accuracy - slip * (round.activeColors - 2 + round.lanes - 1);
     if (dice.nextDouble() < chance) {
-      round.classify(lead.color);
+      land(round, lead.color, at: lead.position);
     } else {
       final List<ObjectColor> others = round.colors
           .where((ObjectColor c) => c != lead.color)
           .toList();
-      round.classify(others[dice.nextInt(others.length)]);
+      land(round, others[dice.nextInt(others.length)], at: lead.position);
     }
   }
   return round.toResult();
@@ -211,7 +214,7 @@ void main() {
       )..begin();
       final Round normal = roundWith(paceAt(80));
       final Round fast = roundWith(paceAt(400));
-      expect(fast.beltSpeed / normal.beltSpeed, greaterThan(1.3));
+      expect(fast.fallSpeed / normal.fallSpeed, greaterThan(1.3));
     });
 
     test('a mercy round never starts with faster belts', () {
@@ -265,7 +268,7 @@ void main() {
       final Round round = Round(
         config: const RoundConfig(
           spawnInterval: 1000,
-          beltLength: 1000,
+          fallSpeed: 0.001,
           pace: PaceConfig(startSpeed: 1.5),
         ),
       )..begin();

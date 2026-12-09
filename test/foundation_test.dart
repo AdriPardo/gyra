@@ -4,6 +4,7 @@ import 'package:gyra/core/release_flags.dart';
 import 'package:gyra/core/route_names.dart';
 import 'package:gyra/rules/round_config.dart';
 
+
 void main() {
   test('product identity matches the specification', () {
     expect(ProductInfo.name, 'GYRA');
@@ -47,7 +48,7 @@ void main() {
     const RoundConfig config = RoundConfig();
     expect(config.pointsPerCorrect, 10);
     expect(config.startingLives, 3);
-    expect(config.beltSpeed, greaterThan(0));
+    expect(config.fallSpeed, greaterThan(0));
     expect(config.spawnInterval, greaterThan(0));
   });
 }
