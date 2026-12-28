@@ -49,8 +49,15 @@ void main() {
         _Canvas('iphone69', Size(1320, 2868), Size(402, 874), 3),
         _Canvas('ipad13', Size(2064, 2752), Size(1032, 1376), 2),
       ],
-      // Google Play tablet sets, 7" and 10", portrait.
+      // Google Play phone set plus the 7" and 10" tablet sets, portrait.
       if (only != 'apple') ...const <_Canvas>[
+        _Canvas(
+          'playPhone',
+          Size(1080, 2160),
+          Size(400, 800),
+          2.7,
+          playFolder: 'phoneScreenshots',
+        ),
         _Canvas(
           'play7',
           Size(1200, 1920),

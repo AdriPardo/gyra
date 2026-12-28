@@ -32,7 +32,7 @@ Play son las mismas:
 ## 3. Google Play Console
 
 - Crea la app "GYRA: Gira el aro" con el paquete `com.gyraapp.game`.
-- La ficha y las capturas de tablet están en `android/fastlane/metadata`.
+- La ficha, el icono de 512, el gráfico destacado y las capturas de móvil y tablet están en `android/fastlane/metadata` y el CI los sube solo con cada build.
 - Productos de compra: los mismos ids con el prefijo `com.gyraapp.game.`.
 
 ## 4. Firebase (rankings, ligas, cuentas, analítica, push)
@@ -48,8 +48,9 @@ lo separo antes de activarlo.
 ## 5. AdMob
 
 Crea la app Gyra (iOS y Android) y sus unidades **intersticial** y **con
-recompensa**, y pásame los 2 app ids y las 4 unidades. Hasta entonces el juego
-usa los ids de prueba de Google (`lib/core/ad_config.dart`,
+recompensa**, y pásame los 2 app ids y las 4 unidades. Hasta entonces la versión de tienda no muestra
+ningún anuncio ni el producto «Quitar anuncios»; solo las builds de desarrollo
+usan los ids de prueba de Google (`lib/core/ad_config.dart`,
 `ios/Runner/Info.plist`, `android/app/src/main/AndroidManifest.xml`).
 
 ## 6. Web de privacidad y soporte
