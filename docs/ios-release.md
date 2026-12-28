@@ -118,7 +118,7 @@ The store name is not the bare word GYRA. Apple rejected that name because anoth
 
 The six shots are the menu, a late round on four belts, a new-color splash, achievements, the coin shop with the daily deal, and daily plus weekly missions. None of them show an ad or a real-money purchase. The es-ES set uses the Spanish UI. The en-US set uses the English UI. Apple scales a 6.9-inch set to the smaller iPhone sizes, so there is no separate 6.5-inch set. The app runs on iPad too, so App Store Connect also needs the 13-inch iPad set; it is captured on a 1032×1376 iPad screen, where `TabletFrame` scales the phone layouts up.
 
-Privacy and support are live. Do not use `gyra-app.pages.dev` without the `-5wa` suffix; that host belongs to someone else.
+Privacy and support go live once `docs/` is published (see `docs/puesta-en-marcha.md`, step 6).
 
 - Privacy: `https://gyra-game.pages.dev/privacy/`
 - Support: `https://gyra-game.pages.dev/support/`
@@ -130,13 +130,13 @@ The pages in the repo are `docs/privacy/index.html` and `docs/support/index.html
 The metadata lane does not upload review contact or review notes. Apple rejects a review detail that has notes and no `contactFirstName`, and the contact does not belong in the repo. Before you submit, fill the contact and paste these notes in App Store Connect:
 
 ```text
-No demo account is required. GYRA is an offline portrait game. There is no login, no ads, and no in-app purchase in this version.
+No demo account is required. GYRA is a portrait arcade game that works offline. Signing in (Google or Apple) is optional and only used to keep progress and join rankings. The game shows Google AdMob ads (optional reward videos and occasional interstitials between rounds) and has optional in-app purchases (coins, bundles, Remove ads).
 
-How to review: open the app, tap Play, and tap the bin that matches the color of the object at the front of the conveyor. A wrong tap or an object that reaches the end costs a life. Pause freezes the belt. Coins buy cosmetic looks only; they do not change the rules.
+How to review: open the app, tap Play, and tap the right or left side of the screen to turn the ring so each falling ball lands on the segment of its own color. A ball on another color costs a life. Coins buy cosmetic looks and boosters.
 
-No se necesita una cuenta de demostración. GYRA es un juego vertical sin conexión. Esta versión no tiene inicio de sesión, anuncios ni compras dentro de la app.
+No se necesita una cuenta de demostración. GYRA es un juego arcade vertical que funciona sin conexión. Iniciar sesión (Google o Apple) es opcional y solo sirve para guardar el progreso y entrar en los rankings. El juego muestra anuncios de Google AdMob (vídeos opcionales con recompensa y, de vez en cuando, uno entre rondas) y tiene compras opcionales (monedas, packs, Quitar anuncios).
 
-Para revisar: abre la app, toca Jugar y toca el cubo del mismo color que el objeto de delante. Un error o un objeto que llega al final cuesta una vida. Pausa congela la cinta. Las monedas solo compran estilos.
+Para revisar: abre la app, toca Jugar y toca a la derecha o a la izquierda de la pantalla para girar el aro, de modo que cada bola caiga en el segmento de su color. Una bola en otro color cuesta una vida. Las monedas compran estilos y potenciadores.
 ```
 
 Regenerate screenshots from the repo root:

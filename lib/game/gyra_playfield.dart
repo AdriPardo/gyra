@@ -109,9 +109,9 @@ class GyraPlayfield extends FlameGame {
     final double height = hasLayout ? canvasSize.y : 0;
     final int segments = round.activeColors;
     final int lanes = round.lanes;
-    final double target = RingLayout.centerShareFor(
-      <int>[for (var i = 0; i < lanes; i++) round.laneSlot(i)],
-    );
+    final double target = RingLayout.centerShareFor(<int>[
+      for (var i = 0; i < lanes; i++) round.laneSlot(i),
+    ]);
     final double share = _centerShare ??= target;
     final RingLayout? cached = _layout;
     if (cached != null &&
@@ -136,9 +136,9 @@ class GyraPlayfield extends FlameGame {
   }
 
   void _easeCenter(double dt) {
-    final double target = RingLayout.centerShareFor(
-      <int>[for (var i = 0; i < round.lanes; i++) round.laneSlot(i)],
-    );
+    final double target = RingLayout.centerShareFor(<int>[
+      for (var i = 0; i < round.lanes; i++) round.laneSlot(i),
+    ]);
     final double? now = _centerShare;
     if (now == null || reduceMotion) {
       _centerShare = target;
@@ -336,7 +336,13 @@ class GyraPlayfield extends FlameGame {
             power: 0.8,
           ),
         );
-        _floatText('✕', at.dx, at.dy - 8, color: PlayfieldPalette.coral, size: 34);
+        _floatText(
+          '✕',
+          at.dx,
+          at.dy - 8,
+          color: PlayfieldPalette.coral,
+          size: 34,
+        );
         continue;
       }
       _positiveUntil[landing.segment] = until;
@@ -588,11 +594,7 @@ class _Backdrop extends Component with HasGameReference<GyraPlayfield> {
     _motif
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
-    for (
-      double r = layout.outerRadius + 40;
-      r < math.max(w, h);
-      r += 46
-    ) {
+    for (double r = layout.outerRadius + 40; r < math.max(w, h); r += 46) {
       canvas.drawCircle(layout.center, r, _motif);
     }
     _motif.style = PaintingStyle.fill;
@@ -669,10 +671,9 @@ class _Balls extends Component with HasGameReference<GyraPlayfield> {
       final double s = layout.ballSize * game._ballScale(ball.id);
       if (identical(ball, lead) && ball.kind != ObjectKind.wild) {
         // The next ball to land gets a halo that says if the ring is ready.
-        _trail.color = (ball.aligned
-                ? PlayfieldPalette.cream
-                : PlayfieldPalette.coral)
-            .withValues(alpha: 0.28 + 0.12 * math.sin(game.clock * 10));
+        _trail.color =
+            (ball.aligned ? PlayfieldPalette.cream : PlayfieldPalette.coral)
+                .withValues(alpha: 0.28 + 0.12 * math.sin(game.clock * 10));
         canvas.drawCircle(at, s * 0.72, _trail);
       }
       ObjectArt.draw(
@@ -749,10 +750,11 @@ class _Ring extends Component with HasGameReference<GyraPlayfield> {
       if (game.segmentPositive(color) || game.segmentNegative(color)) {
         _flash
           ..strokeWidth = band + 14
-          ..color = (game.segmentPositive(color)
-                  ? PlayfieldPalette.cream
-                  : PlayfieldPalette.coral)
-              .withValues(alpha: 0.45);
+          ..color =
+              (game.segmentPositive(color)
+                      ? PlayfieldPalette.cream
+                      : PlayfieldPalette.coral)
+                  .withValues(alpha: 0.45);
         canvas.drawArc(circle, start, sweep, false, _flash);
       }
       if (game.swapFlash < 1) {
@@ -902,13 +904,7 @@ class _SwapCue extends Component with HasGameReference<GyraPlayfield> {
         continue;
       }
       final double mid = (i + game.shownRotation) * seg;
-      canvas.drawArc(
-        circle,
-        mid - seg / 2 - math.pi / 2,
-        seg,
-        false,
-        _outline,
-      );
+      canvas.drawArc(circle, mid - seg / 2 - math.pi / 2, seg, false, _outline);
     }
     final double warning = round.config.swapWarningSeconds;
     final double progress = (1 - round.swapWarningLeft / warning).clamp(

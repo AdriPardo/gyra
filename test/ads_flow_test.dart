@@ -11,7 +11,6 @@ import 'package:gyra/shell/gyra_app.dart';
 
 import 'support/ring.dart';
 
-
 void main() {
   Future<(GyraServices, LocalAdGateway, GyraPlayfield)> startRound(
     WidgetTester tester, {
@@ -130,10 +129,7 @@ void main() {
   });
 
   testWidgets('the offer times out into the results', (tester) async {
-    final (_, _, GyraPlayfield game) = await startRound(
-      tester,
-      rewarded: true,
-    );
+    final (_, _, GyraPlayfield game) = await startRound(tester, rewarded: true);
     await lose(tester, game);
     expect(find.text('One more life?'), findsOneWidget);
     await tester.pump(const Duration(seconds: 7));

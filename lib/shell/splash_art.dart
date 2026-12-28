@@ -132,8 +132,7 @@ class SplashPainter extends CustomPainter {
     if (exit > 0) {
       canvas.drawRect(
         Offset.zero & size,
-        Paint()
-          ..color = GyraColors.inkDeep.withValues(alpha: _easeInOut(exit)),
+        Paint()..color = GyraColors.inkDeep.withValues(alpha: _easeInOut(exit)),
       );
     }
   }
@@ -193,7 +192,8 @@ class SplashPainter extends CustomPainter {
   }
 
   /// The ring's spin: a slow turn once it has closed, in radians.
-  double _spin(double settle) => settle * math.pi * 0.4 + loop * 2 * math.pi / 5;
+  double _spin(double settle) =>
+      settle * math.pi * 0.4 + loop * 2 * math.pi / 5;
 
   /// Point of dot [i] at [s] (0..1 of its flight): from its row position to
   /// the middle of its ring segment.

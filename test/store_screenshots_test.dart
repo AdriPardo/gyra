@@ -21,7 +21,6 @@ import 'package:gyra/shell/gyra_app.dart';
 import 'package:gyra/shell/gyra_colors.dart';
 import 'package:gyra/shell/gyra_theme.dart';
 
-
 /// Store frames. Off unless STORE_SCREENSHOTS=1, so `flutter test` stays fast.
 ///
 /// ```bash
@@ -246,9 +245,7 @@ Future<void> _openPlay(WidgetTester tester, Strings s) async {
 
 GyraPlayfield _playfield(WidgetTester tester) {
   return tester
-      .widget<GameWidget<GyraPlayfield>>(
-        find.byType(GameWidget<GyraPlayfield>),
-      )
+      .widget<GameWidget<GyraPlayfield>>(find.byType(GameWidget<GyraPlayfield>))
       .game!;
 }
 

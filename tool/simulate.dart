@@ -7,7 +7,12 @@ import 'package:gyra/rules/ball.dart';
 import 'package:gyra/rules/round.dart';
 
 class Bot {
-  Bot(this.name, {required this.tapGap, required this.slip, required this.lookAhead});
+  Bot(
+    this.name, {
+    required this.tapGap,
+    required this.slip,
+    required this.lookAhead,
+  });
   final String name;
   final double tapGap; // seconds between taps
   final double slip; // chance a tap goes the wrong way
@@ -51,8 +56,10 @@ void main() {
     }
     scores.sort();
     times.sort();
-    print('${bot.name.padRight(8)} score p50 ${scores[20]} p90 ${scores[36]} '
-        'max ${scores.last}  time p50 ${times[20].toStringAsFixed(0)}s '
-        'p90 ${times[36].toStringAsFixed(0)}s');
+    print(
+      '${bot.name.padRight(8)} score p50 ${scores[20]} p90 ${scores[36]} '
+      'max ${scores.last}  time p50 ${times[20].toStringAsFixed(0)}s '
+      'p90 ${times[36].toStringAsFixed(0)}s',
+    );
   }
 }

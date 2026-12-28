@@ -192,9 +192,7 @@ class _AchievementCard extends StatelessWidget {
                 Expanded(
                   child: ProgressBar(
                     value: (status.value / status.nextTarget).clamp(0.0, 1.0),
-                    color: status.claimable
-                        ? GyraColors.mint
-                        : GyraColors.sky,
+                    color: status.claimable ? GyraColors.mint : GyraColors.sky,
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -288,9 +286,7 @@ class _ChallengesTab extends StatelessWidget {
                   horizontal: 14,
                   vertical: 12,
                 ),
-                color: complete
-                    ? const Color(0xFF1D3B45)
-                    : GyraColors.surface,
+                color: complete ? const Color(0xFF1D3B45) : GyraColors.surface,
                 border: complete ? GyraColors.mint : null,
                 child: Row(
                   children: <Widget>[

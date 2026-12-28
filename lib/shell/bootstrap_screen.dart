@@ -581,9 +581,7 @@ class _PermissionCard extends StatelessWidget {
                             width: i == index ? 22 : 8,
                             height: 8,
                             decoration: BoxDecoration(
-                              color: i <= index
-                                  ? tint
-                                  : GyraColors.surfaceHigh,
+                              color: i <= index ? tint : GyraColors.surfaceHigh,
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),

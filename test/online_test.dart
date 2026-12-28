@@ -285,13 +285,12 @@ void main() {
   });
 
   group('services', () {
-    GyraServices build(FakeOnline online, {PlayerSave? save}) =>
-        GyraServices(
-          progress: PlayerProgress(initial: save),
-          analytics: const NoOpAnalytics(),
-          online: online,
-          trackSession: false,
-        );
+    GyraServices build(FakeOnline online, {PlayerSave? save}) => GyraServices(
+      progress: PlayerProgress(initial: save),
+      analytics: const NoOpAnalytics(),
+      online: online,
+      trackSession: false,
+    );
 
     test('nothing online runs before the player opts in', () async {
       final FakeOnline online = FakeOnline();

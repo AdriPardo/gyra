@@ -219,7 +219,8 @@ abstract final class ObjectArt {
     canvas.drawCircle(c + Offset(-r * 0.35, -r * 0.35), r * 0.22, _bombShine);
     final double pulse = 0.5 + 0.5 * math.sin(clock * 14);
     _danger
-      ..color = PlayfieldPalette.fill(color).withValues(alpha: 0.55 + 0.45 * pulse)
+      ..color = PlayfieldPalette.fill(color)
+          .withValues(alpha: 0.55 + 0.45 * pulse)
       ..strokeWidth = 4;
     canvas.drawCircle(c, r + 4, _danger);
     final Offset top = c + Offset(r * 0.5, -r * 0.8);

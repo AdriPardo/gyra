@@ -32,9 +32,7 @@ Future<GyraPlayfield> startRound(WidgetTester tester) async {
     await tester.pump(const Duration(milliseconds: 100));
   }
   return tester
-      .widget<GameWidget<GyraPlayfield>>(
-        find.byType(GameWidget<GyraPlayfield>),
-      )
+      .widget<GameWidget<GyraPlayfield>>(find.byType(GameWidget<GyraPlayfield>))
       .game!;
 }
 

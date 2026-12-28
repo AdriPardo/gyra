@@ -224,8 +224,7 @@ void main() {
 
     test('the settings switch turns everything off', () async {
       final FakePush push = FakePush();
-      final GyraServices services = build(push)
-        ..reminderCopy = Strings.english;
+      final GyraServices services = build(push)..reminderCopy = Strings.english;
       await services.setNotifications(true);
       await services.appPaused();
       expect(push.scheduled, isNotEmpty);

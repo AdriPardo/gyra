@@ -74,9 +74,7 @@ class MissionsScreen extends StatelessWidget {
                 Expanded(
                   child: ProgressBar(
                     value: mission.progress / mission.definition.target,
-                    color: mission.complete
-                        ? GyraColors.mint
-                        : GyraColors.sky,
+                    color: mission.complete ? GyraColors.mint : GyraColors.sky,
                   ),
                 ),
                 const SizedBox(width: 10),

@@ -66,10 +66,7 @@ class SettingsScreen extends StatelessWidget {
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    const Icon(
-                      Icons.music_note_rounded,
-                      color: GyraColors.sun,
-                    ),
+                    const Icon(Icons.music_note_rounded, color: GyraColors.sun),
                     const SizedBox(width: 8),
                     Text(s.music, style: label),
                   ],
@@ -85,10 +82,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 Row(
                   children: <Widget>[
-                    const Icon(
-                      Icons.volume_up_rounded,
-                      color: GyraColors.sun,
-                    ),
+                    const Icon(Icons.volume_up_rounded, color: GyraColors.sun),
                     const SizedBox(width: 8),
                     Text(s.effects, style: label),
                   ],
@@ -104,10 +98,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 Row(
                   children: <Widget>[
-                    const Icon(
-                      Icons.vibration_rounded,
-                      color: GyraColors.sun,
-                    ),
+                    const Icon(Icons.vibration_rounded, color: GyraColors.sun),
                     const SizedBox(width: 8),
                     Expanded(child: Text(s.vibration, style: label)),
                     Switch(
@@ -152,10 +143,7 @@ class SettingsScreen extends StatelessWidget {
                 if (services != null && services.analyticsAvailable)
                   Row(
                     children: <Widget>[
-                      const Icon(
-                        Icons.insights_rounded,
-                        color: GyraColors.sun,
-                      ),
+                      const Icon(Icons.insights_rounded, color: GyraColors.sun),
                       const SizedBox(width: 8),
                       Expanded(child: Text(s.statsSharing, style: label)),
                       Switch(
@@ -202,10 +190,7 @@ class SettingsScreen extends StatelessWidget {
               onTap: () => services.showAdPrivacyOptions(),
               child: Row(
                 children: <Widget>[
-                  const Icon(
-                    Icons.privacy_tip_rounded,
-                    color: GyraColors.sky,
-                  ),
+                  const Icon(Icons.privacy_tip_rounded, color: GyraColors.sky),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(

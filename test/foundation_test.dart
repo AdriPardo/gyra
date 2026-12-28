@@ -4,7 +4,6 @@ import 'package:gyra/core/release_flags.dart';
 import 'package:gyra/core/route_names.dart';
 import 'package:gyra/rules/round_config.dart';
 
-
 void main() {
   test('product identity matches the specification', () {
     expect(ProductInfo.name, 'GYRA');

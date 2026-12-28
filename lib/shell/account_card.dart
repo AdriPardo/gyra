@@ -131,9 +131,7 @@ class AccountCard extends StatelessWidget {
             if (services.progress.save.rankingsEverOn) ...<Widget>[
               const SizedBox(height: 8),
               TextButton(
-                style: TextButton.styleFrom(
-                  foregroundColor: GyraColors.coral,
-                ),
+                style: TextButton.styleFrom(foregroundColor: GyraColors.coral),
                 onPressed: () => unawaited(_deleteOnline(context)),
                 child: Text(s.deleteOnlineData),
               ),

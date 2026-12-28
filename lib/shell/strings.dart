@@ -199,7 +199,7 @@ class Strings implements ReminderCopy {
       if (wrong > 0)
         es
             ? '$wrong ${wrong == 1 ? 'fallo' : 'fallos'}'
-            : '$wrong wrong ${wrong == 1 ? 'container' : 'containers'}',
+            : '$wrong ${wrong == 1 ? 'mistake' : 'mistakes'}',
       if (bombs > 0)
         es
             ? '$bombs ${bombs == 1 ? 'bomba en su color' : 'bombas en su color'}'
@@ -323,7 +323,8 @@ class Strings implements ReminderCopy {
       CosmeticIds.skinHexagon => 'Gemas de seis lados.',
       CosmeticIds.skinStar => 'Estrellas que caen.',
       CosmeticIds.containerClassic => 'El aro grueso de siempre.',
-      CosmeticIds.containerSlim => 'Aro fino y elegante. Las reglas no cambian.',
+      CosmeticIds.containerSlim =>
+        'Aro fino y elegante. Las reglas no cambian.',
       CosmeticIds.backgroundInk => 'Un fondo tranquilo.',
       CosmeticIds.backgroundStripe => 'Ondas alrededor del aro.',
       CosmeticIds.backgroundDots => 'Un cielo de puntos.',
@@ -404,10 +405,7 @@ class Strings implements ReminderCopy {
         'Reach fever $n times',
         'Llega $n veces a la fiebre',
       ),
-      LifetimeStat.bombsDodged => _t(
-        'Defuse $n bombs',
-        'Desactiva $n bombas',
-      ),
+      LifetimeStat.bombsDodged => _t('Defuse $n bombs', 'Desactiva $n bombas'),
       LifetimeStat.rounds => _t('Play $n rounds', 'Juega $n rondas'),
       LifetimeStat.missions => _t('Claim $n missions', 'Recoge $n misiones'),
       LifetimeStat.dailyRuns => _t(
