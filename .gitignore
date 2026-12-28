@@ -64,3 +64,4 @@ AuthKey_*.p8
 *.jks
 *.keystore
 android/app/google-services.json
+ios/Runner/GoogleService-Info.plist

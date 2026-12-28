@@ -119,7 +119,7 @@ Local versioned JSON. The phone save does not need a server. Optional cloud save
 - Company name `Gyra`, product name `GYRA`, version `1.0.0`.
 - Android `applicationId` and iOS bundle id are `com.gyraapp.game`. The Android namespace matches the same id. The Kotlin package is `com.gyraapp.game`.
 - The release manifest does not declare `INTERNET` itself. The Firebase and ads plugins merge that permission into the release app. The debug and profile manifests still allow the Flutter tool's observatory.
-- Firebase keys in `lib/core/firebase_config.dart` stay empty until the Firebase apps exist. AdMob production units stay empty until the AdMob apps exist. Store builds then hide rankings and ads instead of using another game's ids.
+- Firebase keys in `lib/core/firebase_config.dart` identify project `gyra-game`. AdMob production units are the GYRA units; debug and profile keep Google's test units. Store builds hide rankings only when Firebase keys are missing, and hide ads only when production units are missing.
 - `ENFORCE_APP_CHECK` defaults to `false` in `backend/functions/src/index.ts`.
 
 ## Dependencies
@@ -135,4 +135,4 @@ Direct runtime packages include Flutter, `material_ui`, `flame`, `path_provider`
 
 ## What this build still waits on
 
-Account-owned pieces are listed in `docs/puesta-en-marcha.md`: App Store Connect and Play Console apps, Firebase config files, AdMob ids, signing secrets, and the public privacy / `app-ads.txt` URLs.
+Account-owned pieces still listed in `docs/puesta-en-marcha.md`: App Store Connect and Play Console apps, Google/Apple sign-in client ids, and signing secrets. Firebase keys, AdMob ids, and the public privacy / `app-ads.txt` URLs are already in the repo.

@@ -22,13 +22,15 @@ void main() {
         .readAsStringSync();
     expect(manifest, contains('android:label="GYRA"'));
     expect(manifest, contains('android:appCategory="game"'));
-    expect(manifest, contains('ca-app-pub-3940256099942544~3347511713'));
+    expect(manifest, contains('ca-app-pub-1413290666024098~4463821040'));
+    expect(manifest, isNot(contains('ca-app-pub-3940256099942544~3347511713')));
 
     final String plist = File('ios/Runner/Info.plist').readAsStringSync();
     expect(plist, contains('<string>GYRA</string>'));
     expect(plist, contains('NSUserTrackingUsageDescription'));
     expect(plist, contains('GADApplicationIdentifier'));
-    expect(plist, contains('ca-app-pub-3940256099942544~1458002511'));
+    expect(plist, contains('ca-app-pub-1413290666024098~4051711324'));
+    expect(plist, isNot(contains('ca-app-pub-3940256099942544~1458002511')));
     expect(plist, contains('SKAdNetworkItems'));
     expect(plist, contains('cstr6suwn9.skadnetwork'));
     expect(plist, contains('UIRequiresFullScreen'));
@@ -72,8 +74,42 @@ void main() {
     expect(html, isNot(contains('objects sorted')));
 
     final String appAds = File('docs/app-ads.txt').readAsStringSync();
-    expect(appAds, contains('pub-XXXXXXXXXXXXXXXX'));
-    expect(appAds, isNot(contains('pub-1413290666024098')));
+    expect(
+      appAds.trim(),
+      'google.com, pub-1413290666024098, DIRECT, f08c47fec0942fa0',
+    );
+    expect(appAds, isNot(contains('pub-XXXXXXXXXXXXXXXX')));
+
+    expect(
+      File('fastlane/metadata/en-US/privacy_url.txt').readAsStringSync().trim(),
+      'https://gyra-game.pages.dev/privacy/',
+    );
+    expect(
+      File('fastlane/metadata/en-US/support_url.txt').readAsStringSync().trim(),
+      'https://gyra-game.pages.dev/support/',
+    );
+    expect(
+      File('docs/privacy/index.html').readAsStringSync(),
+      contains('https://gyra-game.pages.dev/delete-account/'),
+    );
+
+    final String firebase = File('lib/core/firebase_config.dart')
+        .readAsStringSync();
+    expect(firebase, contains("projectId: 'gyra-game'"));
+    expect(
+      firebase,
+      contains("storageBucket: 'gyra-game.firebasestorage.app'"),
+    );
+    expect(firebase, contains('1:407316998232:android:c8d681ffa58b6ed4ad022d'));
+    expect(firebase, contains('1:407316998232:ios:2fc4087334166bc8ad022d'));
+    expect(firebase, isNot(contains('tangle-75a6f')));
+
+    final String ads = File('lib/core/ad_config.dart').readAsStringSync();
+    expect(ads, contains('ca-app-pub-1413290666024098/1429417418'));
+    expect(ads, contains('ca-app-pub-1413290666024098/1182005400'));
+    expect(ads, contains('ca-app-pub-1413290666024098/2742499085'));
+    expect(ads, contains('ca-app-pub-1413290666024098/1349526365'));
+    expect(ads, contains('ca-app-pub-3940256099942544/1033173712'));
 
     final String functions = File('backend/functions/src/index.ts')
         .readAsStringSync();
@@ -186,7 +222,14 @@ void main() {
     }
 
     final RegExp leftover = RegExp(
-      r'com\.tangleapp|tangle-75a6f|pub-1413290666024098|\bTANGLE\b|\bTangle\b',
+      r'com\.tangleapp|tangle-75a6f|'
+      r'ca-app-pub-1413290666024098~8478918836|'
+      r'ca-app-pub-1413290666024098~5321051267|'
+      r'ca-app-pub-1413290666024098/1701757490|'
+      r'ca-app-pub-1413290666024098/2550758558|'
+      r'ca-app-pub-1413290666024098/3226592159|'
+      r'ca-app-pub-1413290666024098/4419420174|'
+      r'\bTANGLE\b|\bTangle\b',
     );
     for (final String path in files) {
       final String text = File(path).readAsStringSync();

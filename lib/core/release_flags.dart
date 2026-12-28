@@ -5,8 +5,9 @@ import 'package:gyra/core/ad_config.dart';
 /// [ads] covers AdMob: rewarded buttons on the results screen, interstitials
 /// between rounds, and the ads privacy entry in settings. Ads only run on
 /// Android and iOS, and only after the consent flow (UMP, then ATT on iOS).
-/// A release build without the real AdMob units in [AdConfig] keeps ads off
-/// (no test ads, no consent form, no remove-ads product) until they are set.
+/// A release build uses the real AdMob units in [AdConfig]. Debug and profile
+/// keep Google's test units. If a production unit were missing, ads would stay
+/// off (no test ads, no consent form, no remove-ads product).
 ///
 /// [realMoney] shows the real-money shop (coin packs, bundles, remove-ads)
 /// and "Restore purchases". Products appear only once the App Store or

@@ -2,7 +2,7 @@
 
 Last updated: 28 December 2026.
 
-GYRA (bundle id `com.gyraapp.game`) can be played offline. This page is the privacy policy for the App Store and Google Play. Host it at a public URL and paste that URL into App Store Connect and Play Console. The current, complete policy is `docs/privacy/index.html`.
+GYRA (bundle id `com.gyraapp.game`) can be played offline. This page is the privacy policy for the App Store and Google Play. The public policy is `https://gyra-game.pages.dev/privacy/`. The current, complete policy is `docs/privacy/index.html`.
 
 ## Data we collect
 
@@ -18,11 +18,11 @@ The first time you open Leagues & ranking, or if you turn on the switch in Setti
 
 ## Sign in with Google or Apple
 
-If you sign in with Google or Apple, we keep a copy of your progress tied to that account. Firebase Auth stores that account's email (Apple can give a hidden one) and the name the provider sends. The email lives only in Firebase Auth. You can also ask for deletion at the public delete-account page.
+If you sign in with Google or Apple, we keep a copy of your progress tied to that account. Firebase Auth stores that account's email (Apple can give a hidden one) and the name the provider sends. The email lives only in Firebase Auth. You can also ask for deletion at `https://gyra-game.pages.dev/delete-account/`.
 
 ## Ads
 
-GYRA shows Google AdMob ads: rewarded videos you choose to watch (one more life, double coins) and an occasional full-screen ad between rounds. Google receives device data such as the IP address, device model, language, a device or advertising identifier, and ad interactions. In the EEA, UK and Switzerland the game asks for consent with Google's form first (change it in Settings → Ad privacy). On iPhone the game asks for tracking permission; if you decline, Apple's advertising identifier is not used. Until Gyra has its own AdMob ids, a store build shows no ads.
+GYRA shows Google AdMob ads: rewarded videos you choose to watch (one more life, double coins) and an occasional full-screen ad between rounds. Google receives device data such as the IP address, device model, language, a device or advertising identifier, and ad interactions. In the EEA, UK and Switzerland the game asks for consent with Google's form first (change it in Settings → Ad privacy). On iPhone the game asks for tracking permission; if you decline, Apple's advertising identifier is not used.
 
 ## Network
 
@@ -50,4 +50,4 @@ This policy is updated before any version that changes what data is shared ships
 
 ## Contact
 
-Use the support link on the App Store or Google Play product page.
+Use the support page at `https://gyra-game.pages.dev/support/`, or the support link on the App Store or Google Play product page.

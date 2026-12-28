@@ -4,9 +4,8 @@ El juego ya trae el código. Hasta que hagas estos pasos, la pantalla
 «Ligas y ranking» muestra «Los rankings necesitan conexión» y Ajustes no
 ofrece iniciar sesión. Nada se rompe: se sigue jugando igual.
 
-Proyecto: el de Firebase de GYRA (`backend/.firebaserc` usa el marcador
-`gyra-game` hasta que exista el proyecto real). Las claves de
-`lib/core/firebase_config.dart` están vacías a propósito.
+Proyecto: `gyra-game` (`backend/.firebaserc`). Las claves de
+`lib/core/firebase_config.dart` ya identifican las apps iOS y Android.
 
 ## Qué hay
 
@@ -85,8 +84,9 @@ Pendiente (depende de tu proyecto de Firebase):
   Google Play** (Play Console → **Probar y publicar → Integridad de la app →
   Firma de apps**). Sin las de Play, Google en un build de Play puede fallar.
 - Pegar los IDs de cliente de Google en `lib/core/firebase_config.dart`. El
-  esquema de URL y `GIDClientID` van en `ios/Runner/Info.plist`. No hace
-  falta commitear `GoogleService-Info.plist`.
+  esquema de URL y `GIDClientID` van en `ios/Runner/Info.plist`.
+  `GoogleService-Info.plist` está en `.gitignore`; el CI lo decodifica desde
+  `GOOGLE_SERVICE_INFO_PLIST` si el secreto existe.
 - En iOS, Google solo aparece junto a Apple (norma 4.8 de la App Store).
 - Poner `appleSignInReady` y `appleSignInAndroidReady` a `true` cuando el
   proveedor de Apple esté listo.

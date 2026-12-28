@@ -22,6 +22,17 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
+      - name: Decode GoogleService-Info.plist
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: |
+          if [ -z "$GOOGLE_SERVICE_INFO_PLIST" ]; then
+            echo "GOOGLE_SERVICE_INFO_PLIST is not set. Firebase still uses lib/core/firebase_config.dart."
+            exit 0
+          fi
+          umask 077
+          printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" | tr -d '\n' | base64 -d > ios/Runner/GoogleService-Info.plist
+
       - name: Require App Store Connect secrets
         env:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}

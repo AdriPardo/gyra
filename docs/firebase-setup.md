@@ -8,40 +8,33 @@ when `lib/core/firebase_config.dart` has the keys for the platform **and** the
 player taps "Yes, share" on the first-launch card (or turns on the switch in
 Settings). Before that, nothing leaves the device.
 
-The keys in `lib/core/firebase_config.dart` are empty on purpose. Do not invent
-them. Fill them from the files the Firebase console gives after the iOS and
-Android apps exist.
+The production keys of project `gyra-game` are already in
+`lib/core/firebase_config.dart`. They identify the iOS and Android apps
+(`com.gyraapp.game`). They are not secrets.
 
-## 1. Create the project (about 10 minutes)
+## 1. Project
 
-1. Go to <https://console.firebase.google.com> and click **Create a project**.
-   Name it `Gyra`. When it asks about Google Analytics, keep it **on** and
-   pick or create an Analytics account. Choose your country for data sharing.
-2. In the project, click **Add app → iOS**. Bundle ID: `com.gyraapp.game`.
-   Download `GoogleService-Info.plist`. Skip the SDK and code steps.
-3. Click **Add app → Android**. Package name: `com.gyraapp.game`.
-   Download `google-services.json`. Skip the SDK and code steps.
-4. Optional but recommended: **Project settings → Integrations → Google
-   Analytics → Data retention**: 2 months, and turn off Google signals.
+The Firebase project is `gyra-game` (project number `407316998232`,
+storage bucket `gyra-game.firebasestorage.app`). `backend/.firebaserc` already
+points at that project.
 
-`backend/.firebaserc` names the placeholder project id `gyra-game`. After the
-console creates the real project, put that project id there before deploying.
+| Platform | App id |
+| --- | --- |
+| Android (`com.gyraapp.game`) | `1:407316998232:android:c8d681ffa58b6ed4ad022d` |
+| iOS (`com.gyraapp.game`) | `1:407316998232:ios:2fc4087334166bc8ad022d` |
 
-## 2. Add the keys
+Optional but recommended: **Project settings → Integrations → Google
+Analytics → Data retention**: 2 months, and turn off Google signals.
 
-Copy these values into `lib/core/firebase_config.dart`:
+## 2. Keys
 
-| Field | iOS (`GoogleService-Info.plist`) | Android (`google-services.json`) |
-| --- | --- | --- |
-| `apiKey` | `API_KEY` | `client[0].api_key[0].current_key` |
-| `appId` | `GOOGLE_APP_ID` | `client[0].client_info.mobilesdk_app_id` |
-| `messagingSenderId` | `GCM_SENDER_ID` | `project_info.project_number` |
-| `projectId` | `PROJECT_ID` | `project_info.project_id` |
+`lib/core/firebase_config.dart` already has `apiKey`, `appId`,
+`messagingSenderId`, `projectId` and `storageBucket` for both platforms.
 
 These keys identify the app. They are not secrets, so they can live in the
 repository. The native config files themselves are not needed.
 
-Also copy:
+Still empty until Google and Apple sign-in are turned on in the console:
 
 - iOS `CLIENT_ID` into `googleIosClientId`, and add `REVERSED_CLIENT_ID` as a
   URL scheme in `ios/Runner/Info.plist`.
@@ -69,15 +62,20 @@ difficulty step, mistakes, mode, level), `combo_reached`,
 Fastfile). AdMob still needs the advertising id on Android; Analytics itself
 does not collect it (`google_analytics_adid_collection_enabled` is false).
 
-## Android native file
+## Native config files
 
-`android/app/google-services.json` is not in the repository. The game calls
+`android/app/google-services.json` and `ios/Runner/GoogleService-Info.plist`
+are gitignored and are not in the repository. The game calls
 `Firebase.initializeApp` with the Dart options in
-`lib/core/firebase_config.dart`, so a release build does not need the file
-once those options are filled.
+`lib/core/firebase_config.dart`, so a release build does not need those files
+once the options are filled.
 
 The Google services Gradle plugin is applied only when
 `android/app/google-services.json` is present. To use that file in CI, set
 `GOOGLE_SERVICES_JSON` to the base64 of the file downloaded from Firebase
-(Add app → Android, package `com.gyraapp.game`). Do not invent the JSON.
-The Play workflow writes it before the build when the secret exists.
+(Add app → Android, package `com.gyraapp.game`). The Play workflow writes it
+before the build when the secret exists.
+
+On iOS, set `GOOGLE_SERVICE_INFO_PLIST` to the base64 of
+`GoogleService-Info.plist`. The TestFlight workflow writes it before the
+archive when the secret exists. Do not invent either file.

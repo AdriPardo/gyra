@@ -41,6 +41,7 @@ Two more secrets, created once. Do not commit either value.
 |---|---|
 | `IOS_DISTRIBUTION_P12_PASSWORD` | A long password you invent. It unlocks the `.p12` and the encrypted artifact. |
 | `IOS_DISTRIBUTION_P12` | Base64 of that `.p12`, one line, no `data:` prefix. The bootstrap section below produces the file. |
+| `GOOGLE_SERVICE_INFO_PLIST` | Optional. Base64 of `GoogleService-Info.plist`. The Dart Firebase options identify the iOS app. The native file stays gitignored and is written only when this secret exists. |
 
 ## Before the first green run
 
@@ -116,7 +117,7 @@ The store name is not the bare word GYRA, in case that name is already taken. Th
 
 The six shots are the menu, a late round with three spokes, the splash, achievements, the shop, and daily plus weekly missions. None of them show an ad or a real-money purchase. The es-ES set uses the Spanish UI. The en-US set uses the English UI. Apple scales a 6.9-inch set to the smaller iPhone sizes, so there is no separate 6.5-inch set. The app runs on iPad too, so App Store Connect also needs the 13-inch iPad set; it is captured on a 1032×1376 iPad screen, where `TabletFrame` scales the phone layouts up.
 
-Privacy and support go live once `docs/` is published (see `docs/puesta-en-marcha.md`, step 6).
+Privacy and support are live at the URLs below (see `docs/puesta-en-marcha.md`, step 6).
 
 - Privacy: `https://gyra-game.pages.dev/privacy/`
 - Support: `https://gyra-game.pages.dev/support/`
