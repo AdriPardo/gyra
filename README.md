@@ -8,9 +8,8 @@ girarlo y que cada bola caiga en su color. La velocidad no tiene techo y las
 novedades llegan de una en una. Diseño completo en
 [Documentation/GDD.md](Documentation/GDD.md).
 
-Comparte arquitectura, estilo y decisiones con Tangle (tienda, logros,
-misiones, rachas, ligas, anuncios, compras, splash con permisos,
-notificaciones, ES/EN), pero la mecánica es otra.
+Incluye tienda, logros, misiones, rachas, ligas, anuncios, compras, splash
+con permisos, notificaciones y textos en español e inglés.
 
 **Lo que falta para publicar:** [docs/puesta-en-marcha.md](docs/puesta-en-marcha.md).
 

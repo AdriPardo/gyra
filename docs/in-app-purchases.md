@@ -1,7 +1,5 @@
 # Compras dentro de la app
 
-> **Gyra:** esta guía viene de Tangle; los ids, números y URL que cita son de Tangle. Lo que hay que hacer para Gyra está en [puesta-en-marcha.md](puesta-en-marcha.md).
-
 Gyra vende con dinero real a través de la App Store (StoreKit) y Google Play Billing, con el paquete `in_app_purchase`. El código vive en `lib/services/purchases.dart` (servicio y conexión con la tienda) y `lib/services/catalog.dart` (qué se vende y qué da cada producto).
 
 La tienda de pago aparece cuando `ReleaseFlags.realMoney` está activo (ya lo está) y la App Store o Google Play devuelven precio para los productos. Sin precios de la tienda, esa sección no se muestra. El precio que ve el jugador siempre lo pone la tienda, en su moneda.
@@ -27,7 +25,7 @@ Para cambiar cantidades, bonus o añadir productos, edita `storeCatalog` en `lib
 
 1. **Acuerdos, impuestos y banca**: en App Store Connect → Business, firma el *Paid Apps Agreement* y rellena banco e impuestos. Sin esto, StoreKit no devuelve ningún producto (ni en TestFlight).
 2. **Crear los productos**: Apps → Gyra → Monetización → Compras dentro de la app → "+". Elige *Consumible* o *No consumible* según la tabla, pon el ID de producto, un nombre de referencia, el precio, y al menos una localización (nombre y descripción en español e inglés).
-3. **Captura de revisión**: cada producto necesita una captura para la revisión. Sirve `iap-preview/es_22_store_offers.png` de la carpeta del proyecto.
+3. **Captura de revisión**: cada producto necesita una captura para la revisión. Sirve la captura de la tienda (`fastlane/screenshots/es-ES/iphone69_05_shop.png`).
 4. **Enviar con la versión**: la primera vez, los productos se envían junto con una versión de la app. En la página de la versión, sección "Compras dentro de la app", añádelos antes de mandarla a revisión.
 5. **Probar en TestFlight**: las compras en TestFlight son gratis y no se cobran. Basta con que los productos estén en estado "Listo para enviar" y el acuerdo firmado.
 6. **Capacidad**: In-App Purchase viene activada por defecto en el App ID `com.gyraapp.game`; no hace falta regenerar perfiles.
