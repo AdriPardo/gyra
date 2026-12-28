@@ -54,6 +54,6 @@ usa los ids de prueba de Google (`lib/core/ad_config.dart`,
 
 ## 6. Web de privacidad y soporte
 
-`docs/privacy` y `docs/support` son las páginas. Publícalas igual que las de
+`docs/privacy`, `docs/support` y `docs/delete-account` son las páginas. La de borrado es la URL que pide Google Play en Seguridad de los datos (`https://gyra-game.pages.dev/delete-account/`). Publícalas igual que las de
 Tangle (Cloudflare Pages conectado a la carpeta `docs/` de este repo) en
 `https://gyra-game.pages.dev`, o dime la URL que uses y la cambio.
