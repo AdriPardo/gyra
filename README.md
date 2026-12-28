@@ -11,6 +11,8 @@ novedades llegan de una en una. Diseño completo en
 Incluye tienda, logros, misiones, rachas, ligas, anuncios, compras, splash
 con permisos, notificaciones y textos en español e inglés.
 
+Privacidad: <https://gyra-game.pages.dev/privacy/>. Soporte: <https://gyra-game.pages.dev/support/>.
+
 **Lo que falta para publicar:** [docs/puesta-en-marcha.md](docs/puesta-en-marcha.md).
 
 ## Desarrollo

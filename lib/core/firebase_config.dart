@@ -15,18 +15,20 @@ import 'package:firebase_core/firebase_core.dart';
 /// native config files are not needed because the options are passed here.
 abstract final class FirebaseConfig {
   static const FirebaseKeys ios = FirebaseKeys(
-    apiKey: '',
-    appId: '',
-    messagingSenderId: '',
-    projectId: '',
+    apiKey: 'AIzaSyBu33NIIY1qHsKa8Ndxkw2neOdUpaiGHWU',
+    appId: '1:407316998232:ios:2fc4087334166bc8ad022d',
+    messagingSenderId: '407316998232',
+    projectId: 'gyra-game',
+    storageBucket: 'gyra-game.firebasestorage.app',
     iosBundleId: 'com.gyraapp.game',
   );
 
   static const FirebaseKeys android = FirebaseKeys(
-    apiKey: '',
-    appId: '',
-    messagingSenderId: '',
-    projectId: '',
+    apiKey: 'AIzaSyBkwloo7gdmhlABglAfdYBt52YAFYDued8',
+    appId: '1:407316998232:android:c8d681ffa58b6ed4ad022d',
+    messagingSenderId: '407316998232',
+    projectId: 'gyra-game',
+    storageBucket: 'gyra-game.firebasestorage.app',
   );
 
   /// Cloud Functions region. Must match `REGION` in backend/functions.
@@ -58,6 +60,7 @@ class FirebaseKeys {
     required this.appId,
     required this.messagingSenderId,
     required this.projectId,
+    this.storageBucket,
     this.iosBundleId,
   });
 
@@ -65,6 +68,7 @@ class FirebaseKeys {
   final String appId;
   final String messagingSenderId;
   final String projectId;
+  final String? storageBucket;
   final String? iosBundleId;
 
   bool get isComplete =>
@@ -80,6 +84,7 @@ class FirebaseKeys {
           appId: appId,
           messagingSenderId: messagingSenderId,
           projectId: projectId,
+          storageBucket: storageBucket,
           iosBundleId: iosBundleId,
         )
       : null;

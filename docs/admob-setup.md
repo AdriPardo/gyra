@@ -1,16 +1,17 @@
 # Anuncios con AdMob: qué hay que crear
 
-Los IDs reales de AdMob **aún no están** en el repositorio. Hasta que existan:
+Los IDs reales de AdMob de GYRA ya están en el repositorio:
 
-- `lib/core/ad_config.dart` deja vacías las unidades de producción.
-- `ios/Runner/Info.plist` y `android/app/src/main/AndroidManifest.xml` usan los
-  ids de prueba públicos de Google (`ca-app-pub-3940256099942544~…`).
-- Una build de **release** no muestra anuncios ni el producto «Quitar anuncios».
-- Las builds de **debug** y **profile** sí usan las unidades de prueba de Google.
+- App iOS: `ca-app-pub-1413290666024098~4051711324` (`GADApplicationIdentifier` en `ios/Runner/Info.plist`).
+- App Android: `ca-app-pub-1413290666024098~4463821040` (`com.google.android.gms.ads.APPLICATION_ID` en `android/app/src/main/AndroidManifest.xml`).
+- Intersticial iOS (`gyra_ios_interstitial`): `ca-app-pub-1413290666024098/2742499085`
+- Recompensa iOS (`gyra_ios_rewarded`): `ca-app-pub-1413290666024098/1349526365`
+- Intersticial Android (`gyra_android_interstitial`): `ca-app-pub-1413290666024098/1429417418`
+- Recompensa Android (`gyra_android_rewarded`): `ca-app-pub-1413290666024098/1182005400`
 
-Cuando tengas la cuenta, crea la app Gyra en iOS y en Android, más un bloque
-intersticial y uno con recompensa en cada plataforma. Pega los ids en esos tres
-sitios. No inventes ids.
+Las unidades de producción viven en `lib/core/ad_config.dart` y solo se usan en
+builds de **release**. Las builds de **debug** y **profile** siguen usando las
+unidades de prueba públicas de Google (`ca-app-pub-3940256099942544…`).
 
 Las apps de AdMob **aún no están vinculadas** a las fichas de las tiendas.
 Cuando GYRA esté publicado, vincúlalas en AdMob para que termine la revisión
@@ -49,20 +50,14 @@ exige poder cambiar el consentimiento (EEE).
 
 ## 1. Cuenta y apps en AdMob
 
-Pendiente (depende de tu cuenta):
+Hecho en el código. Queda en la cuenta:
 
-1. Crear la app iOS y la app Android de GYRA.
-2. Crear los cuatro bloques (intersticial y recompensa, en cada plataforma).
-3. Pegar el app id de iOS en `GADApplicationIdentifier` (`ios/Runner/Info.plist`).
-4. Pegar el app id de Android en `com.google.android.gms.ads.APPLICATION_ID`
-   (`android/app/src/main/AndroidManifest.xml`).
-5. Pegar las cuatro unidades en `lib/core/ad_config.dart`.
-6. Completar los datos de pago y fiscales en AdMob (sin eso no cobras).
-7. **Vincular cada app a su ficha** de App Store / Play cuando estén
+1. Completar los datos de pago y fiscales en AdMob (sin eso no cobras).
+2. **Vincular cada app a su ficha** de App Store / Play cuando estén
    publicadas, para que termine la revisión de AdMob.
-8. (Opcional) **Vincular a Firebase** el proyecto de GYRA, para ver ingresos
+3. (Opcional) **Vincular a Firebase** el proyecto `gyra-game`, para ver ingresos
    junto a la analítica.
-9. Antes de probar una release en un dispositivo, añádelo en
+4. Antes de probar una release en un dispositivo, añádelo en
    AdMob → Configuración → **Dispositivos de prueba**. No pulses tus propios
    anuncios en un móvil que no esté registrado.
 
@@ -80,12 +75,11 @@ Google y los compradores que publica AdMob.
 
 ## 4. app-ads.txt
 
-AdMob te da una línea tipo
-`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`. Súbela como
+La línea publicada es
+`google.com, pub-1413290666024098, DIRECT, f08c47fec0942fa0`, en
 `https://gyra-game.pages.dev/app-ads.txt` (la web de desarrollador de las
-fichas de las tiendas). El archivo del repo (`docs/app-ads.txt`) es un
-marcador hasta que exista el publisher id de GYRA. Sin ese archivo AdMob
-reduce los anuncios que sirve.
+fichas de las tiendas). El mismo texto está en `docs/app-ads.txt`. Sin ese
+archivo AdMob reduce los anuncios que sirve.
 
 ## 5. App Store Connect
 

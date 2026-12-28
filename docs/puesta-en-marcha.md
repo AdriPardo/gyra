@@ -1,10 +1,10 @@
 # Gyra: lo que falta para publicar
 
-El juego está completo y funciona sin conexión. Estas piezas dependen de
-cuentas tuyas y no se pueden hacer desde el código. Mientras falten, el juego
-sigue funcionando: los rankings y ligas se ocultan, una build de tienda no
-muestra anuncios y la tienda de pago no aparece hasta que las tiendas
-devuelven precios.
+El juego está completo y funciona sin conexión. Firebase, AdMob y las URLs
+públicas ya están en el repo. Lo que queda depende de las tiendas y de
+activar el inicio de sesión. La tienda de pago no aparece hasta que las
+tiendas devuelven precios. El inicio de sesión con Google o Apple sigue
+oculto hasta pegar los client ids.
 
 Identificadores ya fijados en el repo:
 
@@ -21,6 +21,8 @@ juegos. Copia estos secretos; no los subas al repositorio:
 - `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID`, `APP_STORE_CONNECT_API_KEY`
 - `IOS_DISTRIBUTION_P12`, `IOS_DISTRIBUTION_P12_PASSWORD`
 - `PLAY_SERVICE_ACCOUNT_JSON`
+- `GOOGLE_SERVICES_JSON` (opcional, base64 de `google-services.json`)
+- `GOOGLE_SERVICE_INFO_PLIST` (opcional, base64 de `GoogleService-Info.plist`)
 - `SECRETS_ADMIN_TOKEN` (con permiso sobre este repo), y luego lanza a mano
   **Android keystore bootstrap**: crea la clave de subida nueva de Gyra y
   guarda los cuatro secretos `ANDROID_*` solo.
@@ -47,32 +49,30 @@ juegos. Copia estos secretos; no los subas al repositorio:
 
 ## 4. Firebase (rankings, ligas, cuentas, analítica, push)
 
-Crea un proyecto de Firebase para Gyra (recomendado) o añade las apps iOS y
-Android con `com.gyraapp.game` a un proyecto que ya uses. Pásame
-`GoogleService-Info.plist` y `google-services.json`; yo relleno
-`lib/core/firebase_config.dart`. Con un proyecto nuevo hay que seguir
-`docs/online-setup.md` (Firestore, Auth, desplegar `backend/`). Si compartes
-proyecto con otro juego, avísame y separo las colecciones de Gyra antes de
-activarlo.
+El proyecto es `gyra-game`. Las claves de las apps iOS y Android ya están en
+`lib/core/firebase_config.dart`. `android/app/google-services.json` y
+`ios/Runner/GoogleService-Info.plist` no se commitean. Sigue
+`docs/online-setup.md` para Firestore, Auth y el despliegue de `backend/`.
+Falta activar Google y Apple en Authentication y pegar los client ids.
 
 `ENFORCE_APP_CHECK` está apagado por defecto.
 
 ## 5. AdMob
 
-Crea la app Gyra (iOS y Android) y sus unidades **intersticial** y **con
-recompensa**, y pásame los 2 app ids y las 4 unidades. Hasta entonces la
-versión de tienda no muestra ningún anuncio ni el producto «Quitar anuncios»;
-solo las builds de desarrollo usan los ids de prueba de Google
-(`lib/core/ad_config.dart`, `ios/Runner/Info.plist`,
-`android/app/src/main/AndroidManifest.xml`).
-
-Cuando exista el publisher id, sustituye el marcador de `docs/app-ads.txt`.
+Los app ids y las cuatro unidades de GYRA ya están en
+`lib/core/ad_config.dart`, `ios/Runner/Info.plist` y
+`android/app/src/main/AndroidManifest.xml`. Las builds de debug y profile
+siguen usando los ids de prueba de Google. `docs/app-ads.txt` tiene la línea
+del publisher `pub-1413290666024098`.
 
 ## 6. Web de privacidad y soporte
 
-`docs/privacy`, `docs/support` y `docs/delete-account` son las páginas. La de
-borrado es la URL que pide Google Play en Seguridad de los datos
-(`https://gyra-game.pages.dev/delete-account/`). Publícalas en Cloudflare
-Pages conectado a la carpeta `docs/` de este repo en
-`https://gyra-game.pages.dev`, o dime la URL que uses y la cambio. Publica
-también `docs/app-ads.txt` en la raíz de ese sitio.
+Las páginas ya están publicadas:
+
+- Privacidad: `https://gyra-game.pages.dev/privacy/`
+- Soporte: `https://gyra-game.pages.dev/support/`
+- Borrar cuenta: `https://gyra-game.pages.dev/delete-account/`
+- app-ads.txt: `https://gyra-game.pages.dev/app-ads.txt`
+
+`docs/privacy`, `docs/support` y `docs/delete-account` son las fuentes.
+Cloudflare Pages sirve la carpeta `docs/` en `https://gyra-game.pages.dev`.

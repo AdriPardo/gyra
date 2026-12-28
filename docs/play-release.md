@@ -11,7 +11,7 @@ The Android application id is `com.gyraapp.game`, the same as the iOS bundle id.
 | `ANDROID_KEY_ALIAS` | Key alias. The bootstrap uses `upload`. |
 | `ANDROID_KEY_PASSWORD` | Password of that key. |
 | `PLAY_SERVICE_ACCOUNT_JSON` | Play Console service-account JSON. Optional. When it is missing, the workflow keeps the `.aab` as an artifact and does not call Play. |
-| `GOOGLE_SERVICES_JSON` | Optional base64 of `google-services.json`. The Dart Firebase options in `lib/core/firebase_config.dart` identify the Android app once they are filled. The native file is only applied when it is present. |
+| `GOOGLE_SERVICES_JSON` | Optional base64 of `google-services.json`. The Dart Firebase options in `lib/core/firebase_config.dart` identify the Android app. The native file is only applied when it is present. The file stays gitignored. |
 | `ANDROID_BOOTSTRAP_PASSWORD` | Only for the keystore bootstrap, when `SECRETS_ADMIN_TOKEN` is not set. A password you invent. It decrypts the artifact. |
 | `SECRETS_ADMIN_TOKEN` | Optional token that can write Actions secrets. When it is set, the bootstrap writes the four `ANDROID_*` secrets and uploads nothing. |
 
