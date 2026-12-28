@@ -1,0 +1,7 @@
+GYRA es un juego de reflejos en vertical. Bolas de colores caen hacia un aro dividido en colores. Toca a la izquierda o a la derecha para girarlo y que cada bola caiga en su color. Así de fácil de entender, y cada vez más difícil de dominar.
+
+La velocidad no tiene techo: cuanto más aguantas, más rápido cae todo. Las novedades llegan de una en una, nunca todas a la vez: un cuarto y un quinto color en el aro, bolas arcoíris que valen en cualquier color, bombas que no pueden caer en el suyo, camaleones que cambian de color a mitad de caída, carriles nuevos desde abajo en los que un solo giro mueve los dos lados, y colores del aro que se cambian de sitio. Si giras al color justo en el último momento, haces un AL LÍMITE y sumas más. Encadena aciertos para entrar en fiebre y doblar los puntos.
+
+Fuera de la ronda: niveles y títulos, logros en cinco niveles, misiones diarias y semanales, premio diario con racha, el reto del día con las mismas bolas para todos, y una tienda llena de temas, bolas, aros y fondos. Compite en ligas semanales y rankings con jugadores reales, y guarda tu progreso con Google o Apple.
+
+Cada color lleva su símbolo, así que no dependes del tono. Se puede jugar sin conexión.

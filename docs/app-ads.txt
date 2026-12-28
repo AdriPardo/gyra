@@ -1,0 +1,3 @@
+# GYRA AdMob publisher id is not created yet.
+# After the AdMob apps exist, replace this comment with the line AdMob shows:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
