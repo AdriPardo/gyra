@@ -54,11 +54,11 @@ several. Fairness rules: a wave always has a ring position that catches all of
 it, and two balls on different spokes landing within 0.3 s of each other
 always share one.
 
-Adaptive pace (from Tangle): good players run the schedule faster and start at
+Adaptive pace: good players run the schedule faster and start at
 the speed they already handle; after a mistake the fall eases off for a few
 seconds. The daily run is fixed and the same for everybody.
 
-## 4. Meta (kept from Tangle)
+## 4. Meta
 
 Levels and titles, tiered achievements, 3 daily + weekly missions, 7-day daily
 reward with streak, daily run, round challenges, boosters (extra life, slow
@@ -73,5 +73,5 @@ permission cards, local and push notifications, Spanish and English.
 
 `dart run tool/simulate.dart` plays 40 rounds with four bot skill levels. On
 the current numbers a beginner bot lasts about 2.5 minutes (≈7,500 points) and
-a strong one 6 to 8 minutes (≈40,000 to 60,000), the same scale as Tangle, so
-the coin and achievement tables carry over.
+a strong one 6 to 8 minutes (≈40,000 to 60,000). The coin and achievement
+tables follow that scale.

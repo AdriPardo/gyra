@@ -1,19 +1,21 @@
 # Anuncios con AdMob: qué hay que crear
 
-> **Gyra:** esta guía viene de Tangle; los ids, números y URL que cita son de Tangle. Lo que hay que hacer para Gyra está en [puesta-en-marcha.md](puesta-en-marcha.md).
+Los IDs reales de AdMob **aún no están** en el repositorio. Hasta que existan:
 
-Los IDs reales de AdMob ya están configurados (cuenta
-`ca-app-pub-1413290666024098`). En las builds de **release** el juego carga
-esos bloques. En **debug** y **profile** sigue usando los IDs de prueba de
-Google, para que el desarrollo no sirva anuncios reales.
+- `lib/core/ad_config.dart` deja vacías las unidades de producción.
+- `ios/Runner/Info.plist` y `android/app/src/main/AndroidManifest.xml` usan los
+  ids de prueba públicos de Google (`ca-app-pub-3940256099942544~…`).
+- Una build de **release** no muestra anuncios ni el producto «Quitar anuncios».
+- Las builds de **debug** y **profile** sí usan las unidades de prueba de Google.
+
+Cuando tengas la cuenta, crea la app Gyra en iOS y en Android, más un bloque
+intersticial y uno con recompensa en cada plataforma. Pega los ids en esos tres
+sitios. No inventes ids.
 
 Las apps de AdMob **aún no están vinculadas** a las fichas de las tiendas.
 Cuando GYRA esté publicado, vincúlalas en AdMob para que termine la revisión
 de AdMob. Antes de probar una build de release en un dispositivo, regístralo
 como dispositivo de prueba (AdMob → Configuración → Dispositivos de prueba).
-
-Queda por hacer lo de abajo antes de publicar con anuncios de verdad: vincular
-las apps, mensajes de privacidad, `app-ads.txt` y las etiquetas de las tiendas.
 
 ## Qué hace el juego
 
@@ -27,8 +29,8 @@ las apps, mensajes de privacidad, `app-ads.txt` y las etiquetas de las tiendas.
   cada 3 rondas y cada 3 minutos, nunca en las 5 primeras partidas de un jugador
   nuevo, nunca al abrir la app y nunca justo después de que haya visto un vídeo
   con recompensa. Ajustable en `AdPolicy.store` (`lib/services/ad_policy.dart`).
-- **Quitar anuncios** (compra del otro PR) apaga los intersticiales. Los vídeos
-  con recompensa siguen, porque los elige el jugador.
+- **Quitar anuncios** apaga los intersticiales. Los vídeos con recompensa
+  siguen, porque los elige el jugador.
 - Sin red o sin vídeo cargado no aparece ningún botón de anuncio.
 - La música se silencia mientras hay un anuncio en pantalla.
 
@@ -47,27 +49,25 @@ exige poder cambiar el consentimiento (EEE).
 
 ## 1. Cuenta y apps en AdMob
 
-La cuenta y las dos apps (iOS y Android), con sus bloques intersticial y de
-recompensa, ya están creadas. IDs en el código:
+Pendiente (depende de tu cuenta):
 
-- App iOS (`GADApplicationIdentifier` en `ios/Runner/Info.plist`):
-  `ca-app-pub-1413290666024098~8478918836`
-- App Android (`APPLICATION_ID` en `AndroidManifest.xml`):
-  `ca-app-pub-1413290666024098~5321051267`
-- Bloques (solo en release), en `lib/core/ad_config.dart`:
-  intersticial iOS `…/3226592159`, recompensa iOS `…/4419420174`,
-  intersticial Android `…/1701757490`, recompensa Android `…/2550758558`.
-
-Pendiente:
-
-1. Completar los datos de pago y fiscales en AdMob (sin eso no cobras).
-2. **Vincular cada app a su ficha** de App Store / Play cuando estén
+1. Crear la app iOS y la app Android de GYRA.
+2. Crear los cuatro bloques (intersticial y recompensa, en cada plataforma).
+3. Pegar el app id de iOS en `GADApplicationIdentifier` (`ios/Runner/Info.plist`).
+4. Pegar el app id de Android en `com.google.android.gms.ads.APPLICATION_ID`
+   (`android/app/src/main/AndroidManifest.xml`).
+5. Pegar las cuatro unidades en `lib/core/ad_config.dart`.
+6. Completar los datos de pago y fiscales en AdMob (sin eso no cobras).
+7. **Vincular cada app a su ficha** de App Store / Play cuando estén
    publicadas, para que termine la revisión de AdMob.
-3. (Opcional) **Vincular a Firebase** el proyecto `tangle-75a6f`, para ver
-   ingresos junto a la analítica.
-4. Antes de probar una release en un dispositivo, añádelo en
+8. (Opcional) **Vincular a Firebase** el proyecto de GYRA, para ver ingresos
+   junto a la analítica.
+9. Antes de probar una release en un dispositivo, añádelo en
    AdMob → Configuración → **Dispositivos de prueba**. No pulses tus propios
    anuncios en un móvil que no esté registrado.
+
+`ios/Runner/Info.plist` ya incluye `SKAdNetworkItems` con el identificador de
+Google y los compradores que publica AdMob.
 
 ## 3. Privacidad y mensajes (AdMob → Privacidad y mensajes)
 
@@ -83,7 +83,9 @@ Pendiente:
 AdMob te da una línea tipo
 `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`. Súbela como
 `https://gyra-game.pages.dev/app-ads.txt` (la web de desarrollador de las
-fichas de las tiendas). Sin ese archivo AdMob reduce los anuncios que sirve.
+fichas de las tiendas). El archivo del repo (`docs/app-ads.txt`) es un
+marcador hasta que exista el publisher id de GYRA. Sin ese archivo AdMob
+reduce los anuncios que sirve.
 
 ## 5. App Store Connect
 
@@ -92,7 +94,8 @@ fichas de las tiendas). Sin ese archivo AdMob reduce los anuncios que sirve.
   (interacción con el producto, datos de publicidad), Ubicación aproximada (por
   la IP) y Diagnóstico. Marca **"Se usa para rastrear"** en el ID de dispositivo
   y los datos de publicidad.
-- Clasificación por edades: indica que la app contiene anuncios.
+- Clasificación por edades: indica que la app contiene anuncios
+  (`fastlane/metadata/rating.json` ya marca `advertising`).
 - El texto del aviso ATT está en `NSUserTrackingUsageDescription` (Info.plist).
 
 ## 6. Google Play Console
@@ -106,7 +109,8 @@ fichas de las tiendas). Sin ese archivo AdMob reduce los anuncios que sirve.
 ## 7. Comprobar antes de publicar
 
 - En una build de **release**, `AdConfig.usingTestUnits` es false en las dos
-  plataformas (en debug y profile sigue en true, a propósito).
+  plataformas cuando las unidades reales están rellenadas (en debug y profile
+  sigue en true, a propósito).
 - En TestFlight / prueba interna: perder una partida debe ofrecer "¿Una vida
   más?" y, al cabo de unas rondas, salir un intersticial al pulsar "Otra vez".
   Usa un dispositivo de prueba mientras AdMob no haya terminado de revisar las

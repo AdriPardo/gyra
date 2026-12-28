@@ -1,12 +1,12 @@
 # Rankings, ligas y cuentas (Firebase)
 
-> **Gyra:** esta guía viene de Tangle; los ids, números y URL que cita son de Tangle. Lo que hay que hacer para Gyra está en [puesta-en-marcha.md](puesta-en-marcha.md).
-
 El juego ya trae el código. Hasta que hagas estos pasos, la pantalla
 «Ligas y ranking» muestra «Los rankings necesitan conexión» y Ajustes no
 ofrece iniciar sesión. Nada se rompe: se sigue jugando igual.
 
-Proyecto: `tangle-75a6f` (el mismo de la analítica).
+Proyecto: el de Firebase de GYRA (`backend/.firebaserc` usa el marcador
+`gyra-game` hasta que exista el proyecto real). Las claves de
+`lib/core/firebase_config.dart` están vacías a propósito.
 
 ## Qué hay
 
@@ -45,7 +45,7 @@ Proyecto: `tangle-75a6f` (el mismo de la analítica).
    Un token solo vale una vez y caduca en 4 horas.
 2. Comprobaciones de lo que el juego puede producir: puntos máximos por
    objeto (240), objetos por segundo, combos y perfectos que no superen los
-   objetos clasificados, fecha de la ronda diaria.
+   bolas atrapadas, fecha de la ronda diaria.
 3. Límites: 2 s entre rondas y 600 rondas al día por jugador.
 4. App Check usa App Attest en iOS (con DeviceCheck de reserva) y Play
    Integrity en Android. La exigencia sigue apagada hasta que las métricas
@@ -78,24 +78,22 @@ jugadores entra en la capa gratuita, pero pon una alerta:
 
 ## 3. Authentication
 
-Hecho en Firebase (`tangle-75a6f`):
+Pendiente (depende de tu proyecto de Firebase):
 
-- Anónimo, Google y Apple están habilitados.
-- Las huellas SHA de la clave de subida ya están en la app Android.
-- Los IDs de cliente de Google están en `lib/core/firebase_config.dart`. El
-  esquema de URL y `GIDClientID` están en `ios/Runner/Info.plist`. No hace
+- Activar Anónimo, Google y Apple.
+- Añadir las huellas SHA de la clave de subida y de la **clave de firma de
+  Google Play** (Play Console → **Probar y publicar → Integridad de la app →
+  Firma de apps**). Sin las de Play, Google en un build de Play puede fallar.
+- Pegar los IDs de cliente de Google en `lib/core/firebase_config.dart`. El
+  esquema de URL y `GIDClientID` van en `ios/Runner/Info.plist`. No hace
   falta commitear `GoogleService-Info.plist`.
 - En iOS, Google solo aparece junto a Apple (norma 4.8 de la App Store).
-
-Pendiente:
-
-- Huellas SHA de la **clave de firma de Google Play** (Play Console →
-  **Probar y publicar → Integridad de la app → Firma de apps**), no las de
-  la clave de subida. Sin ellas, Google en un build de Play puede fallar.
+- Poner `appleSignInReady` y `appleSignInAndroidReady` a `true` cuando el
+  proveedor de Apple esté listo.
 
 ## 4. Sign in with Apple
 
-Hecho en las dos plataformas.
+El código de las dos plataformas ya está. Falta activar el proveedor en Firebase y en el App ID.
 
 - iOS: el target Runner lleva `com.apple.developer.applesignin` = `Default`.
   El inicio de sesión nativo pide el token de Apple con un nonce y se lo
@@ -103,10 +101,11 @@ Hecho en las dos plataformas.
   `idToken` y `rawNonce`. El proveedor de Firebase usa el Services ID
   `com.gyraapp.game.signin` y acepta ese token porque incluye el bundle id
   `com.gyraapp.game`.
-- Android: el mismo Services ID, el equipo `2Q5F3SY9XM` y la clave ya están
-  en el proveedor de Firebase. La app no usa el flujo nativo de Apple. Llama
-  a `linkWithProvider` / `signInWithProvider` con `AppleAuthProvider`, y
-  Firebase abre su página web. `appleSignInAndroidReady` es `true`.
+- Android: el mismo Services ID, el equipo `2Q5F3SY9XM` y la clave de Apple
+  se configuran en el proveedor de Firebase. La app no usa el flujo nativo
+  de Apple. Llama a `linkWithProvider` / `signInWithProvider` con
+  `AppleAuthProvider`, y Firebase abre su página web. Hasta entonces
+  `appleSignInAndroidReady` es `false`.
 - El lane de TestFlight activa la capability en el App ID si falta. Si el
   perfil `GYRA App Store` está invalidado o no trae el entitlement, lo
   regenera con el certificado de distribución que ya existe. No crea ni
@@ -146,7 +145,7 @@ Desde un ordenador con Node 22:
 cd backend
 npm --prefix functions ci
 npx firebase-tools login
-npx firebase-tools deploy --only functions,firestore --project tangle-75a6f
+npx firebase-tools deploy --only functions,firestore --project <PROJECT_ID>
 ```
 
 La primera vez tarda unos minutos y puede pedir que actives APIs (Cloud

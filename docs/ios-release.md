@@ -1,7 +1,5 @@
 # iOS TestFlight
 
-> **Gyra:** esta guía viene de Tangle; los ids, números y URL que cita son de Tangle. Lo que hay que hacer para Gyra está en [puesta-en-marcha.md](puesta-en-marcha.md).
-
 GitHub Actions archives GYRA and uploads it to TestFlight. Release signing is manual. CI imports one Apple Distribution certificate from secrets and downloads or creates the App Store profile with the App Store Connect API key. It does not create Apple Development certificates.
 
 The workflow is `.github/workflows/ios-testflight.yml`. It runs on `macos-latest` with Flutter **3.50.1**, on every push to `master` and when someone starts it by hand.
@@ -10,10 +8,10 @@ The workflow is `.github/workflows/ios-testflight.yml`. It runs on `macos-latest
 |---|---|
 | Bundle id | `com.gyraapp.game` |
 | Team ID | `2Q5F3SY9XM` |
-| App Store Connect app Apple ID | `6841817894` |
+| App Store Connect app Apple ID | Assigned when the app is created. Fastlane looks the app up by bundle id. |
 | Signing | Manual on CI. One Apple Distribution certificate plus the App Store profile `GYRA App Store`. The Xcode project stays Automatic for a local Mac |
 
-The marketing version stays the version in `pubspec.yaml` (`1.0.5`). The build number is the greater of the latest TestFlight build plus one and the GitHub Actions run number, so a re-run cannot reuse a build that is already on TestFlight.
+The marketing version stays the version in `pubspec.yaml` (`1.0.0`). The build number is the greater of the latest TestFlight build plus one and the GitHub Actions run number, so a re-run cannot reuse a build that is already on TestFlight.
 
 ## Secrets
 
@@ -46,8 +44,8 @@ Two more secrets, created once. Do not commit either value.
 
 ## Before the first green run
 
-1. In App Store Connect, confirm app `6841817894` uses the bundle id `com.gyraapp.game`.
-2. In Certificates, Identifiers & Profiles, the explicit App ID `com.gyraapp.game` must exist for team `2Q5F3SY9XM`. The first archive creates the distribution profile if the identifier is already there.
+1. In App Store Connect, create the app once with bundle id `com.gyraapp.game` if it does not exist yet. Apple does not allow creating the app record through the API.
+2. In Certificates, Identifiers & Profiles, the explicit App ID `com.gyraapp.game` is registered by the first TestFlight build if it is missing. The first archive then creates the distribution profile.
 3. App Store Connect → Business → Agreements, Tax, and Banking: the Paid Applications agreement is active. TestFlight refuses uploads without it, including for a free app.
 4. Accept any pending Apple Developer Program license on the account. A pending license makes `xcodebuild` stop.
 5. Add the three API secrets, then follow **Distribution certificate** once. Until the `.p12` secrets exist, TestFlight stops before the archive.
@@ -106,17 +104,17 @@ The listing lives in `fastlane/metadata` (Spanish `es-ES` is the copy to treat a
 
 | Item | Value |
 |---|---|
-| Name | GYRA: Otra ronda / GYRA: One More Round |
-| Subtitle | `Un juego simple. Otra ronda.` / `A simple game. One more round.` |
+| Name | GYRA: Gira el aro / GYRA: Spin the Ring |
+| Subtitle | `Gira el aro. Atrapa el color.` / `Spin the ring, catch the color` |
 | Category | Games (`GAMES`), subcategories Puzzle (`GAMES_PUZZLE`) and Casual (`GAMES_CASUAL`) |
-| Age rating | `fastlane/metadata/rating.json` answers none to every content question, which is 4+ |
+| Age rating | `fastlane/metadata/rating.json` answers none to every content question and marks advertising, because the game shows ads |
 | Copyright | 2026 Adrián Pardo Moreno |
 | Price | Free, set by hand in App Store Connect. The lane does not send a price or a country list |
 | Screenshots | `fastlane/screenshots/<locale>/`, 6.9-inch iPhone 1320×2868 (`iphone69_*`) and 13-inch iPad 2064×2752 (`ipad13_*`) |
 
-The store name is not the bare word GYRA. Apple rejected that name because another app already uses it. The name on the home screen stays GYRA.
+The store name is not the bare word GYRA, in case that name is already taken. The name on the home screen stays GYRA.
 
-The six shots are the menu, a late round on four belts, a new-color splash, achievements, the coin shop with the daily deal, and daily plus weekly missions. None of them show an ad or a real-money purchase. The es-ES set uses the Spanish UI. The en-US set uses the English UI. Apple scales a 6.9-inch set to the smaller iPhone sizes, so there is no separate 6.5-inch set. The app runs on iPad too, so App Store Connect also needs the 13-inch iPad set; it is captured on a 1032×1376 iPad screen, where `TabletFrame` scales the phone layouts up.
+The six shots are the menu, a late round with three spokes, the splash, achievements, the shop, and daily plus weekly missions. None of them show an ad or a real-money purchase. The es-ES set uses the Spanish UI. The en-US set uses the English UI. Apple scales a 6.9-inch set to the smaller iPhone sizes, so there is no separate 6.5-inch set. The app runs on iPad too, so App Store Connect also needs the 13-inch iPad set; it is captured on a 1032×1376 iPad screen, where `TabletFrame` scales the phone layouts up.
 
 Privacy and support go live once `docs/` is published (see `docs/puesta-en-marcha.md`, step 6).
 
@@ -164,29 +162,28 @@ In App Store Connect, set the primary language to Spanish (Spain) if it is not a
 
 ## App Privacy questionnaire
 
-`ios/Runner/PrivacyInfo.xcprivacy` matches **Data Not Collected**:
+`ios/Runner/PrivacyInfo.xcprivacy` declares the data the game itself handles:
 
-- `NSPrivacyTracking` is false
-- `NSPrivacyTrackingDomains` is empty
-- `NSPrivacyCollectedDataTypes` is empty
-- The only required-reason API is file timestamp (`C617.1`), for the local save file. That is not data collection.
+- User ID, email, name, and gameplay content, linked to the player, for app functionality (rankings, leagues, optional sign-in)
+- Product interaction and device ID, not linked, for analytics
+- The required-reason API is file timestamp (`C617.1`), for the local save file
 
-In App Store Connect → App Privacy, answer **No** to “Do you or your third-party partners collect data from this app?”. Do not declare tracking, contact info, identifiers, usage data, or diagnostics. The save file never leaves the device.
+AdMob also collects advertising identifiers and ad interactions. In App Store Connect → App Privacy, declare those third-party advertising types as described in `docs/admob-setup.md`. Do **not** answer “Data Not Collected”.
 
 ## Production checklist
 
 Already done in the project:
 
 - Export compliance: `ITSAppUsesNonExemptEncryption` is false, and the TestFlight upload sends the same answer
-- Age rating answers are all “none” (4+)
+- Age rating answers mark advertising and otherwise “none”
 - Screenshots and listing copy for es-ES and en-US
 - Automatic signing for team `2Q5F3SY9XM`
-- Bundle id `com.gyraapp.game`, App Store Connect app `6841817894`
+- Bundle id `com.gyraapp.game`
 
 Still yours:
 
-1. Run **iOS metadata** with the live privacy and support URLs above. The pages are already hosted.
+1. Create the App Store Connect app, then run **iOS metadata** with the live privacy and support URLs above after `docs/` is published.
 2. In App Store Connect, set the price to Free and choose the countries. The metadata lane does not send a price or a territory list. Confirm the Paid Applications agreement is active.
 3. When you are ready to submit for review, check the content-rights box (the icon and the tones in this repo are the ones shipped), enter the review contact, paste the notes above, and submit from App Store Connect. Neither workflow submits for you.
-4. Bump `pubspec.yaml` when the version customers see should change (`1.0.5+1` → `1.1.0+1`). The `+` number is not the TestFlight build number; CI replaces the build number. Also set `MARKETING_VERSION` in `ios/fastlane/Fastfile` to the same marketing version.
-5. Google Play stays manual.
+4. Bump `pubspec.yaml` when the version customers see should change (`1.0.0+1` → `1.1.0+1`). The `+` number is not the TestFlight build number; CI replaces the build number. Also set `MARKETING_VERSION` in `ios/fastlane/Fastfile` to the same marketing version.
+5. Google Play uses `.github/workflows/android-play.yml` and `docs/play-release.md`.
